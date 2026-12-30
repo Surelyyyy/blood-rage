@@ -1,0 +1,147 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-30T19:48:42.777Z",
+  "models": {
+    "warrior": {
+      "url": "/assets/models/warrior.glb",
+      "targetHeight": 0.78,
+      "rotationY": 0,
+      "license": "CC0-1.0",
+      "source": "https://mint.gg/free-3d-models/download/low-poly-viking.glb",
+      "available": true,
+      "bytes": 1397616,
+      "sha256": "51c044485ed9169b13cd91884a77e929a4a42aa189f132ac7163e5f50ef9d747",
+      "proceduralFallback": true
+    },
+    "leader": {
+      "url": "/assets/models/leader.glb",
+      "targetHeight": 1.05,
+      "rotationY": 0,
+      "license": "CC0-1.0",
+      "source": "https://mint.gg/free-3d-models/download/odin-norse-god.glb",
+      "available": true,
+      "bytes": 2066912,
+      "sha256": "fedad98558edd6127132dabe9f0faaf85111df93ee6a8fe76ab4494ba59e645d",
+      "proceduralFallback": true
+    },
+    "ship": {
+      "url": "/assets/models/ship.glb",
+      "targetHeight": 0.72,
+      "rotationY": 1.5707963267948966,
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/ships_pack/Viking_boat.glb",
+      "available": true,
+      "bytes": 95164,
+      "sha256": "21dbd624298a2c454ec37bdaf2ebbc64a3217c515aafa3e157c5defc4923cc9c",
+      "proceduralFallback": true
+    },
+    "troll": {
+      "url": "/assets/models/troll.glb",
+      "targetHeight": 1.25,
+      "rotationY": 0,
+      "license": "CC0-1.0",
+      "source": "https://mint.gg/free-3d-models/download/low-poly-troll.glb",
+      "available": true,
+      "bytes": 1259404,
+      "sha256": "ad9adae76d526631f3001789b560b2bc75fb573007bccb33b3e2342d8eac0868",
+      "proceduralFallback": true
+    },
+    "mountain_giant": {
+      "url": "/assets/models/mountain_giant.glb",
+      "targetHeight": 1.48,
+      "rotationY": 0,
+      "license": "CC0-1.0",
+      "source": "https://mint.gg/free-3d-models/download/low-poly-golem.glb",
+      "available": true,
+      "bytes": 1159972,
+      "sha256": "d09dc12c72c88df8402cec9ed975be0545549c223857a74a08f12a30847d4b19",
+      "proceduralFallback": true
+    },
+    "fenrir": {
+      "url": "/assets/models/fenrir.glb",
+      "targetHeight": 0.92,
+      "rotationY": 0,
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/animals_pack/Wolf.glb",
+      "available": true,
+      "bytes": 608660,
+      "sha256": "8382f3d3b97e2338d2fd26190ddcc095d34d642d0e97105bda807ec87ccfd534",
+      "proceduralFallback": true
+    },
+    "sea_serpent": {
+      "url": "/assets/models/sea_serpent.glb",
+      "targetHeight": 1.15,
+      "rotationY": 0,
+      "license": "CC0-1.0",
+      "source": "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/main/public/glb/easy_enemies_pack/Snake_angry.glb",
+      "available": true,
+      "bytes": 226508,
+      "sha256": "41aab79b037ac1e3ee7935e73b264c3961c08cd74225ef1a60e2f1ac907e79e5",
+      "proceduralFallback": true
+    },
+    "valkyrie": {
+      "url": "/assets/models/valkyrie.glb",
+      "targetHeight": 1.18,
+      "rotationY": 0,
+      "license": "CC0-1.0",
+      "source": "https://mint.gg/free-3d-models/download/valkyrie-warrior.glb",
+      "available": true,
+      "bytes": 1832764,
+      "sha256": "a8199c1641dc660e9e828ae6d22c2a7d59fa859dd5eb49c129e68364e5915839",
+      "proceduralFallback": true
+    },
+    "fire_giant": {
+      "url": "/assets/models/fire_giant.glb",
+      "targetHeight": 1.56,
+      "rotationY": 0,
+      "license": "CC0-1.0",
+      "source": "https://mint.gg/free-3d-models/download/armored-demon-lord.glb",
+      "available": true,
+      "bytes": 1498556,
+      "sha256": "2a0cb2509f581db815fb8e36c5ad5f4b0fbaf4429a1c50d87b8430b619ec5de4",
+      "proceduralFallback": true
+    }
+  },
+  "board": {
+    "midgard": "/assets/board/midgard-map.svg",
+    "valhalla": "/assets/board/valhalla-board.svg",
+    "ageTrack": "/assets/board/age-ragnarok-track.svg",
+    "clanMats": {
+      "wolf": "/assets/board/clan-mat-wolf.svg",
+      "bear": "/assets/board/clan-mat-bear.svg",
+      "raven": "/assets/board/clan-mat-raven.svg",
+      "serpent": "/assets/board/clan-mat-serpent.svg"
+    }
+  },
+  "cards": {
+    "art": {
+      "battle-odin": "/assets/cards/art-battle-odin.svg",
+      "battle-thor": "/assets/cards/art-battle-thor.svg",
+      "battle-tyr": "/assets/cards/art-battle-tyr.svg",
+      "battle-loki": "/assets/cards/art-battle-loki.svg",
+      "battle-heimdall": "/assets/cards/art-battle-heimdall.svg",
+      "battle-frigg": "/assets/cards/art-battle-frigg.svg",
+      "upgrade-warrior": "/assets/cards/art-upgrade-warrior.svg",
+      "upgrade-leader": "/assets/cards/art-upgrade-leader.svg",
+      "upgrade-ship": "/assets/cards/art-upgrade-ship.svg",
+      "upgrade-clan": "/assets/cards/art-upgrade-clan.svg",
+      "monster-troll": "/assets/cards/art-monster-troll.svg",
+      "monster-mountain-giant": "/assets/cards/art-monster-mountain-giant.svg",
+      "monster-fenrir": "/assets/cards/art-monster-fenrir.svg",
+      "monster-sea-serpent": "/assets/cards/art-monster-sea-serpent.svg",
+      "monster-valkyrie": "/assets/cards/art-monster-valkyrie.svg",
+      "monster-fire-giant": "/assets/cards/art-monster-fire-giant.svg",
+      "quest-alfheim": "/assets/cards/art-quest-alfheim.svg",
+      "quest-jotunheim": "/assets/cards/art-quest-jotunheim.svg",
+      "quest-muspelheim": "/assets/cards/art-quest-muspelheim.svg",
+      "quest-valhalla": "/assets/cards/art-quest-valhalla.svg",
+      "quest-yggdrasil": "/assets/cards/art-quest-yggdrasil.svg"
+    },
+    "backs": {
+      "1": "/assets/cards/card-back-age-1.svg",
+      "2": "/assets/cards/card-back-age-2.svg",
+      "3": "/assets/cards/card-back-age-3.svg"
+    },
+    "overrides": {}
+  }
+}

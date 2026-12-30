@@ -16,13 +16,13 @@ A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blo
 - [x] Git commit: `Phase 1: Project scaffold, dependencies, Vercel config, and BUILD_PROGRESS.md`
 
 ### Phase 2: Asset Pipeline, CC0 3D Models + Procedural Fallbacks, Card Database, and Board SVGs
-- [ ] Create `scripts/fetch-assets.mjs` (downloads CC0-1.0 `.glb` models, validates `glTF` magic header, respects user overrides, generates board/clan/card SVGs, writes `public/assets/manifest.json`)
-- [ ] Generate 96-card Age I–III database in `src/data/cards.json` (32 cards per Age: 16 at 2P, +8 at 3P, +8 at 4P)
-- [ ] Create `src/assets/assetManifest.ts` with override-aware model & card asset resolution
-- [ ] Create `src/components/three/ProceduralMiniatures.tsx` with sculpted procedural fallbacks for all 9 unit types
-- [ ] Run `npm run fetch-assets` and inspect generated assets + `public/assets/manifest.json`
-- [ ] Verify `npm run build` succeeds cleanly
-- [ ] Git commit: `Phase 2: Asset fetcher, CC0 3D GLB models, procedural fallbacks, board/card SVGs, and 96-card Age I-III deck`
+- [x] Create `scripts/fetch-assets.mjs` (downloads CC0-1.0 `.glb` models, validates `glTF` magic header, respects user overrides, generates board/clan/card SVGs, writes `public/assets/manifest.json`)
+- [x] Generate 96-card Age I–III database in `src/data/cards.json` (32 cards per Age: 16 at 2P, +8 at 3P, +8 at 4P)
+- [x] Create `src/assets/assetManifest.ts` with override-aware model & card asset resolution
+- [x] Create `src/components/three/ProceduralMiniatures.tsx` with sculpted procedural fallbacks for all 9 unit types
+- [x] Run `npm run fetch-assets` and inspect generated assets + `public/assets/manifest.json` (9/9 GLBs fetched!)
+- [x] Verify `npm run build` succeeds cleanly
+- [x] Git commit: `Phase 2: Asset fetcher, CC0 3D GLB models, procedural fallbacks, board/card SVGs, and 96-card Age I-III deck`
 
 ### Phase 3: Core Game Rules Engine (`src/engine/`), AI Bot Logic, Zustand Store, and Unit Tests
 - [ ] Create `src/engine/types.ts` and `src/engine/boardData.ts`
@@ -49,7 +49,7 @@ A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blo
 - [ ] Create `src/components/ui/TopBar.tsx`, `src/components/ui/DraftOverlay.tsx`, `src/components/ui/ClanMatModal.tsx`, `src/components/ui/CombatModal.tsx`
 - [ ] Create `src/components/ui/PhaseTransitionModal.tsx`, `src/components/ui/VictoryModal.tsx`, `src/components/ui/ChronicleDrawer.tsx`, `src/components/ui/RulesModal.tsx`, `src/components/ui/LobbyModal.tsx`
 - [ ] Wire full UI + hotkeys (`R`, `M`, `L`, `Esc`) in `src/App.tsx`, verify `npm test` and `npm run build`
-- [ ] Git commit: `Phase 5: Complete 2D/3D tabletop HUD, SVG card renderer, hover-to-zoom, drafting, combat, and clan mats`
+- [ ] Git commit: `Phase 5: Complete 2D/3D tabletop HUD, SVG card renderer, hover-to-zoom, combat, and clan mats`
 
 ### Phase 6: End-to-End Browser Playthrough Verification & Vercel Readiness
 - [ ] Run `npm run build` and start preview server (`vite preview --host 127.0.0.1 --port 4173`)
@@ -60,7 +60,8 @@ A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blo
 
 ## Key File Paths
 - **Phase 1:** `BUILD_PROGRESS.md`, `.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `tailwind.config.js`, `postcss.config.js`, `vercel.json`, `index.html`, `src/index.css`, `src/main.tsx`, `src/App.tsx`
+- **Phase 2:** `scripts/fetch-assets.mjs`, `public/assets/manifest.json`, `public/assets/models/*.glb` (9 CC0 models), `public/assets/board/*.svg` (7 textures), `public/assets/cards/*.svg` (21 artworks + 3 backs), `src/data/cards.json` (96 cards), `src/assets/assetManifest.ts`, `src/components/three/ProceduralMiniatures.tsx`
 
 ## Current Status
-- **Active Phase:** Phase 2
-- **Next Step:** Create `scripts/fetch-assets.mjs`, `src/data/cards.json`, `src/assets/assetManifest.ts`, and `src/components/three/ProceduralMiniatures.tsx`, then run `npm run fetch-assets` and `npm run build`.
+- **Active Phase:** Phase 3
+- **Next Step:** Create `src/engine/types.ts`, `src/engine/boardData.ts`, `src/engine/gameEngine.ts`, `src/engine/aiBot.ts`, `src/store/gameStore.ts`, and `src/engine/__tests__/gameEngine.test.ts`.

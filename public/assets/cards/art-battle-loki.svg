@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="360" viewBox="0 0 512 360">
+  <defs>
+    <radialGradient id="cbg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#234a3a"/>
+      <stop offset="100%" stop-color="#0d1a14"/>
+    </radialGradient>
+    <linearGradient id="accentG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5e1a4"/>
+      <stop offset="50%" stop-color="#5fd4a0"/>
+      <stop offset="100%" stop-color="#6b4420"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="360" fill="url(#cbg)"/>
+  <!-- Woodcut sunburst lines -->
+  <g stroke="#5fd4a0" stroke-width="2" opacity="0.16">
+    <line x1="256" y1="180" x2="0" y2="0"/><line x1="256" y1="180" x2="256" y2="0"/><line x1="256" y1="180" x2="512" y2="0"/>
+    <line x1="256" y1="180" x2="512" y2="180"/><line x1="256" y1="180" x2="512" y2="360"/><line x1="256" y1="180" x2="256" y2="360"/>
+    <line x1="256" y1="180" x2="0" y2="360"/><line x1="256" y1="180" x2="0" y2="180"/>
+  </g>
+  <!-- Carved ring halo -->
+  <circle cx="256" cy="176" r="118" fill="none" stroke="#5fd4a0" stroke-width="4" stroke-dasharray="14 8" opacity="0.55"/>
+  <circle cx="256" cy="176" r="96" fill="rgba(10,8,6,0.34)" stroke="#f0ce7c" stroke-width="2" opacity="0.72"/>
+  <!-- Custom woodcut silhouette -->
+  <g transform="translate(256,176)"><path d="M -42 -78 C -10 -50 -10 -10 -22 10 C -40 42 40 42 22 10 C 10 -10 10 -50 42 -78" fill="none" stroke="#7ae6b6" stroke-width="8" stroke-linecap="round"/><path d="M -60 52 C -20 12 20 82 60 40" fill="none" stroke="#e2b659" stroke-width="6"/><polygon points="0,-54 20,-18 0,6 -20,-18" fill="#e05d44" stroke="#f0ce7c" stroke-width="3"/></g>
+  <!-- Corner runes -->
+  <text x="36" y="48" fill="#5fd4a0" font-family="serif" font-size="30" opacity="0.75">ᛚ</text>
+  <text x="476" y="48" fill="#5fd4a0" font-family="serif" font-size="30" text-anchor="end" opacity="0.75">ᛚ</text>
+  <!-- Bottom vignette -->
+  <rect x="0" y="296" width="512" height="64" fill="rgba(8,6,5,0.58)"/>
+  <text x="256" y="336" fill="#e8dcc4" font-family="serif" font-size="22" font-weight="700" letter-spacing="6" text-anchor="middle">LOKI</text>
+  <rect x="10" y="10" width="492" height="340" rx="8" fill="none" stroke="#5fd4a0" stroke-width="3" opacity="0.65"/>
+</svg>

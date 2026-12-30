@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="720" viewBox="0 0 512 720">
+  <defs>
+    <radialGradient id="cb-2" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#3d2420"/>
+      <stop offset="100%" stop-color="#140b09"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="720" rx="28" fill="url(#cb-2)"/>
+  <rect x="18" y="18" width="476" height="684" rx="20" fill="none" stroke="#e08b4f" stroke-width="8"/>
+  <rect x="38" y="38" width="436" height="644" rx="12" fill="none" stroke="#e08b4f" stroke-width="2" stroke-dasharray="14 8" opacity="0.7"/>
+  <circle cx="256" cy="360" r="142" fill="rgba(10,7,5,0.42)" stroke="#e08b4f" stroke-width="6"/>
+  <circle cx="256" cy="360" r="110" fill="none" stroke="#e08b4f" stroke-width="2" opacity="0.65"/>
+  <text x="256" y="394" fill="#f0ce7c" font-family="serif" font-size="112" font-weight="800" text-anchor="middle">II</text>
+  <text x="256" y="128" fill="#e08b4f" font-family="serif" font-size="30" font-weight="700" letter-spacing="8" text-anchor="middle">BLOOD &amp; GLORY</text>
+  <text x="256" y="614" fill="#e08b4f" font-family="serif" font-size="26" font-weight="700" letter-spacing="6" text-anchor="middle">AGE II GIFT</text>
+</svg>

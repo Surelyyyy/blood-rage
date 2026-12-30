@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="360" viewBox="0 0 512 360">
+  <defs>
+    <radialGradient id="cbg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#4d4129"/>
+      <stop offset="100%" stop-color="#1a150c"/>
+    </radialGradient>
+    <linearGradient id="accentG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5e1a4"/>
+      <stop offset="50%" stop-color="#f7d683"/>
+      <stop offset="100%" stop-color="#6b4420"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="360" fill="url(#cbg)"/>
+  <!-- Woodcut sunburst lines -->
+  <g stroke="#f7d683" stroke-width="2" opacity="0.16">
+    <line x1="256" y1="180" x2="0" y2="0"/><line x1="256" y1="180" x2="256" y2="0"/><line x1="256" y1="180" x2="512" y2="0"/>
+    <line x1="256" y1="180" x2="512" y2="180"/><line x1="256" y1="180" x2="512" y2="360"/><line x1="256" y1="180" x2="256" y2="360"/>
+    <line x1="256" y1="180" x2="0" y2="360"/><line x1="256" y1="180" x2="0" y2="180"/>
+  </g>
+  <!-- Carved ring halo -->
+  <circle cx="256" cy="176" r="118" fill="none" stroke="#f7d683" stroke-width="4" stroke-dasharray="14 8" opacity="0.55"/>
+  <circle cx="256" cy="176" r="96" fill="rgba(10,8,6,0.34)" stroke="#f0ce7c" stroke-width="2" opacity="0.72"/>
+  <!-- Custom woodcut silhouette -->
+  <g transform="translate(256,176)"><path d="M -16 0 C -72 -58 -88 -26 -72 22 C -50 18 -32 22 -16 14 Z" fill="#e8dcc4" stroke="#f0ce7c" stroke-width="3"/><path d="M 16 0 C 72 -58 88 -26 72 22 C 50 18 32 22 16 14 Z" fill="#e8dcc4" stroke="#f0ce7c" stroke-width="3"/><line x1="0" y1="-82" x2="0" y2="76" stroke="#f0ce7c" stroke-width="6"/><circle cy="-30" r="18" fill="#c99738" stroke="#f7e8bd" stroke-width="3"/></g>
+  <!-- Corner runes -->
+  <text x="36" y="48" fill="#f7d683" font-family="serif" font-size="30" opacity="0.75">ᛉ</text>
+  <text x="476" y="48" fill="#f7d683" font-family="serif" font-size="30" text-anchor="end" opacity="0.75">ᛉ</text>
+  <!-- Bottom vignette -->
+  <rect x="0" y="296" width="512" height="64" fill="rgba(8,6,5,0.58)"/>
+  <text x="256" y="336" fill="#e8dcc4" font-family="serif" font-size="22" font-weight="700" letter-spacing="6" text-anchor="middle">VALKYRIE</text>
+  <rect x="10" y="10" width="492" height="340" rx="8" fill="none" stroke="#f7d683" stroke-width="3" opacity="0.65"/>
+</svg>
