@@ -1,0 +1,10 @@
+# Ignore Linux $HOME hidden dotfiles/directories
+/.*
+!/.gitignore
+!/.env.example
+
+# Node / Build / Test
+node_modules/
+dist/
+coverage/
+*.log

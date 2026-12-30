@@ -1,0 +1,66 @@
+# BLOOD & GLORY: RAGNAROK — Build Progress & Checkpoint
+
+A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blood Rage**.
+
+> **Resume Rule:** If resuming after a pause, quota reset, or model switch, read this file first and continue from the first unchecked `[ ]` item without redoing completed work.
+
+## Phase Checklist
+
+### Phase 1: Project Scaffold, Dependencies, Vercel Config, and `BUILD_PROGRESS.md`
+- [x] Create `BUILD_PROGRESS.md` and `$HOME`-safe `.gitignore`
+- [x] Initialize git repository (`main` branch) with local identity
+- [x] Create `package.json` (React 18 + R3F v8 + Three.js + Drei + Zustand + Tailwind + Vitest)
+- [x] Create `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `tailwind.config.js`, `postcss.config.js`, `vercel.json`
+- [x] Create `index.html`, `src/index.css`, `src/main.tsx`, `src/App.tsx`
+- [x] Run `npm install` and verify `npm run build` succeeds cleanly
+- [x] Git commit: `Phase 1: Project scaffold, dependencies, Vercel config, and BUILD_PROGRESS.md`
+
+### Phase 2: Asset Pipeline, CC0 3D Models + Procedural Fallbacks, Card Database, and Board SVGs
+- [ ] Create `scripts/fetch-assets.mjs` (downloads CC0-1.0 `.glb` models, validates `glTF` magic header, respects user overrides, generates board/clan/card SVGs, writes `public/assets/manifest.json`)
+- [ ] Generate 96-card Age I–III database in `src/data/cards.json` (32 cards per Age: 16 at 2P, +8 at 3P, +8 at 4P)
+- [ ] Create `src/assets/assetManifest.ts` with override-aware model & card asset resolution
+- [ ] Create `src/components/three/ProceduralMiniatures.tsx` with sculpted procedural fallbacks for all 9 unit types
+- [ ] Run `npm run fetch-assets` and inspect generated assets + `public/assets/manifest.json`
+- [ ] Verify `npm run build` succeeds cleanly
+- [ ] Git commit: `Phase 2: Asset fetcher, CC0 3D GLB models, procedural fallbacks, board/card SVGs, and 96-card Age I-III deck`
+
+### Phase 3: Core Game Rules Engine (`src/engine/`), AI Bot Logic, Zustand Store, and Unit Tests
+- [ ] Create `src/engine/types.ts` and `src/engine/boardData.ts`
+- [ ] Create `src/engine/gameEngine.ts` (setup, Gods' Gifts draft, Action phase, Call to Battle, Combat & Pillage, Quests, Ragnarok, Valhalla Release, Age progression, End-Game scoring)
+- [ ] Create `src/engine/aiBot.ts` (Normal & Hard difficulty tactical AI)
+- [ ] Create `src/store/gameStore.ts` (Zustand store, UI selection state, AI scheduler, localStorage save/resume)
+- [ ] Create `src/engine/__tests__/gameEngine.test.ts` (comprehensive Vitest suite including full 3-Age AI-vs-AI simulation)
+- [ ] Run `npm test` and `npm run build` cleanly
+- [ ] Git commit: `Phase 3: Core Blood Rage rules engine, AI bots, Zustand store, and Vitest test suite`
+
+### Phase 4: 3D Tabletop Scene
+- [ ] Create `src/assets/svgTextureLoader.ts` (high-res offscreen `<canvas>` rasterizer with max anisotropy + fallback)
+- [ ] Create `src/components/three/ModelErrorBoundary.tsx` and `src/components/three/Miniature3D.tsx` (`SkeletonUtils.clone`, bounding-box normalization flush at `y = 0`, clan base rings, parabolic movement animations)
+- [ ] Create `src/components/three/MidgardBoard3D.tsx` (clickable provinces, Yggdrasil, fjords, pillage tokens, Ragnarok doom brazier & crater)
+- [ ] Create `src/components/three/TableEnvironment3D.tsx` (oak table, lighting, 4 physical Clan Mats with stat tracks & reserves, Valhalla board, Age/Ragnarok track)
+- [ ] Create `src/components/three/CameraRig.tsx` and `src/components/three/TabletopCanvas.tsx`
+- [ ] Wire `<TabletopCanvas />` into `src/App.tsx`, verify `npm test` and `npm run build`
+- [ ] Git commit: `Phase 4: 3D Norse tabletop scene, Midgard board, GLB/procedural miniatures, Valhalla, and camera presets`
+
+### Phase 5: 2D/3D Tabletop UI Overlay, Card Renderer, Hover-to-Zoom, Modals & Sound FX
+- [ ] Create `src/audio/soundEngine.ts` (Web Audio procedural Norse SFX)
+- [ ] Create `src/components/ui/NorseCard.tsx` and `src/components/ui/CardInspector.tsx` (hover-to-zoom magnifier)
+- [ ] Create `src/components/ui/HandFan.tsx` and `src/components/ui/ActionBar.tsx` (drag-to-play + contextual prompts)
+- [ ] Create `src/components/ui/TopBar.tsx`, `src/components/ui/DraftOverlay.tsx`, `src/components/ui/ClanMatModal.tsx`, `src/components/ui/CombatModal.tsx`
+- [ ] Create `src/components/ui/PhaseTransitionModal.tsx`, `src/components/ui/VictoryModal.tsx`, `src/components/ui/ChronicleDrawer.tsx`, `src/components/ui/RulesModal.tsx`, `src/components/ui/LobbyModal.tsx`
+- [ ] Wire full UI + hotkeys (`R`, `M`, `L`, `Esc`) in `src/App.tsx`, verify `npm test` and `npm run build`
+- [ ] Git commit: `Phase 5: Complete 2D/3D tabletop HUD, SVG card renderer, hover-to-zoom, drafting, combat, and clan mats`
+
+### Phase 6: End-to-End Browser Playthrough Verification & Vercel Readiness
+- [ ] Run `npm run build` and start preview server (`vite preview --host 127.0.0.1 --port 4173`)
+- [ ] Verify end-to-end playthrough via `browser` subagent (zero console/404 errors, lobby, drafting, peek board, camera presets, invade/upgrade/quest, pillage/combat, Ragnarok -> Age II, chronicle, rules)
+- [ ] Fix any discovered visual/runtime issues and re-verify
+- [ ] Stop preview server, write `README.md`, run final `npm test` and `npm run build`
+- [ ] Check off all items and commit: `Phase 6: End-to-end browser playthrough verification, bundle optimization, and Vercel deployment docs`
+
+## Key File Paths
+- **Phase 1:** `BUILD_PROGRESS.md`, `.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `tailwind.config.js`, `postcss.config.js`, `vercel.json`, `index.html`, `src/index.css`, `src/main.tsx`, `src/App.tsx`
+
+## Current Status
+- **Active Phase:** Phase 2
+- **Next Step:** Create `scripts/fetch-assets.mjs`, `src/data/cards.json`, `src/assets/assetManifest.ts`, and `src/components/three/ProceduralMiniatures.tsx`, then run `npm run fetch-assets` and `npm run build`.
