@@ -34,13 +34,13 @@ A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blo
 - [x] Git commit: `Phase 3: Core Blood Rage rules engine, AI bots, Zustand store, and Vitest test suite`
 
 ### Phase 4: 3D Tabletop Scene
-- [ ] Create `src/assets/svgTextureLoader.ts` (high-res offscreen `<canvas>` rasterizer with max anisotropy + fallback)
-- [ ] Create `src/components/three/ModelErrorBoundary.tsx` and `src/components/three/Miniature3D.tsx` (`SkeletonUtils.clone`, bounding-box normalization flush at `y = 0`, clan base rings, parabolic movement animations)
-- [ ] Create `src/components/three/MidgardBoard3D.tsx` (clickable provinces, Yggdrasil, fjords, pillage tokens, Ragnarok doom brazier & crater)
-- [ ] Create `src/components/three/TableEnvironment3D.tsx` (oak table, lighting, 4 physical Clan Mats with stat tracks & reserves, Valhalla board, Age/Ragnarok track)
-- [ ] Create `src/components/three/CameraRig.tsx` and `src/components/three/TabletopCanvas.tsx`
-- [ ] Wire `<TabletopCanvas />` into `src/App.tsx`, verify `npm test` and `npm run build`
-- [ ] Git commit: `Phase 4: 3D Norse tabletop scene, Midgard board, GLB/procedural miniatures, Valhalla, and camera presets`
+- [x] Create `src/assets/svgTextureLoader.ts` (high-res offscreen `<canvas>` rasterizer with max anisotropy + fallback)
+- [x] Create `src/components/three/ModelErrorBoundary.tsx` and `src/components/three/Miniature3D.tsx` (`SkeletonUtils.clone`, bounding-box normalization flush at `y = 0`, clan base rings, parabolic movement animations)
+- [x] Create `src/components/three/MidgardBoard3D.tsx` (clickable provinces, Yggdrasil, fjords, pillage tokens, Ragnarok doom brazier & crater)
+- [x] Create `src/components/three/TableEnvironment3D.tsx` (oak table, lighting, 4 physical Clan Mats with stat tracks & reserves, Valhalla board, Age/Ragnarok track)
+- [x] Create `src/components/three/CameraRig.tsx` and `src/components/three/TabletopCanvas.tsx`
+- [x] Wire `<TabletopCanvas />` into `src/App.tsx`, verify `npm test` and `npm run build`
+- [x] Git commit: `Phase 4: 3D Norse tabletop scene, Midgard board, GLB/procedural miniatures, Valhalla, and camera presets`
 
 ### Phase 5: 2D/3D Tabletop UI Overlay, Card Renderer, Hover-to-Zoom, Modals & Sound FX
 - [ ] Create `src/audio/soundEngine.ts` (Web Audio procedural Norse SFX)
@@ -62,7 +62,8 @@ A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blo
 - **Phase 1:** `BUILD_PROGRESS.md`, `.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `tailwind.config.js`, `postcss.config.js`, `vercel.json`, `index.html`, `src/index.css`, `src/main.tsx`, `src/App.tsx`
 - **Phase 2:** `scripts/fetch-assets.mjs`, `public/assets/manifest.json`, `public/assets/models/*.glb` (9 CC0 models), `public/assets/board/*.svg` (7 textures), `public/assets/cards/*.svg` (21 artworks + 3 backs), `src/data/cards.json` (96 cards), `src/assets/assetManifest.ts`, `src/components/three/ProceduralMiniatures.tsx`
 - **Phase 3:** `src/engine/types.ts`, `src/engine/boardData.ts`, `src/engine/gameEngine.ts`, `src/engine/aiBot.ts`, `src/store/gameStore.ts`, `src/engine/__tests__/gameEngine.test.ts`
+- **Phase 4:** `src/assets/svgTextureLoader.ts`, `src/components/three/ModelErrorBoundary.tsx`, `src/components/three/Miniature3D.tsx`, `src/components/three/MidgardBoard3D.tsx`, `src/components/three/TableEnvironment3D.tsx`, `src/components/three/CameraRig.tsx`, `src/components/three/TabletopCanvas.tsx`
 
 ## Current Status
-- **Active Phase:** Phase 4
-- **Next Step:** Build `src/assets/svgTextureLoader.ts`, `ModelErrorBoundary.tsx`, `Miniature3D.tsx`, `MidgardBoard3D.tsx`, `TableEnvironment3D.tsx`, `CameraRig.tsx`, and `TabletopCanvas.tsx`.
+- **Active Phase:** Phase 5
+- **Next Step:** Build `src/audio/soundEngine.ts` and all 2D/3D tabletop UI components in `src/components/ui/`, wire them into `src/App.tsx`.
