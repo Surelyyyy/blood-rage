@@ -12,9 +12,15 @@ interface GlbModelInnerProps {
   url: string;
   targetHeight: number;
   rotationY: number;
+  castShadow?: boolean;
 }
 
-const GlbModelInner: React.FC<GlbModelInnerProps> = ({ url, targetHeight, rotationY }) => {
+const GlbModelInner: React.FC<GlbModelInnerProps> = ({
+  url,
+  targetHeight,
+  rotationY,
+  castShadow = true,
+}) => {
   const gltf = useGLTF(url);
 
   const normalized = useMemo(() => {
@@ -22,8 +28,8 @@ const GlbModelInner: React.FC<GlbModelInnerProps> = ({ url, targetHeight, rotati
     cloned.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
+        mesh.castShadow = castShadow;
+        mesh.receiveShadow = false;
       }
     });
 
@@ -47,7 +53,7 @@ const GlbModelInner: React.FC<GlbModelInnerProps> = ({ url, targetHeight, rotati
     cloned.position.y -= scaledBox.min.y;
 
     return cloned;
-  }, [gltf.scene, targetHeight]);
+  }, [gltf.scene, targetHeight, castShadow]);
 
   return (
     <group rotation={[0, rotationY, 0]}>
@@ -165,6 +171,7 @@ export const Miniature3D: React.FC<Miniature3DProps> = ({
                 url={asset.url}
                 targetHeight={asset.targetHeight}
                 rotationY={asset.rotationY}
+                castShadow={figure.location !== 'reserve'}
               />
             </Suspense>
           </ModelErrorBoundary>

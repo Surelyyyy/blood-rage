@@ -103,7 +103,7 @@ export const TabletopCanvas: React.FC<{ game: GameState | null }> = ({ game }) =
     <div className="fixed inset-0 h-full w-full">
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 12.2, 11.4], fov: 42, near: 0.2, far: 90 }}
         gl={{
           antialias: true,

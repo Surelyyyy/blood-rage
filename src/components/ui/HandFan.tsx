@@ -43,20 +43,20 @@ export const HandFan: React.FC = () => {
   return (
     <div
       id="hand-fan-tray"
-      className="pointer-events-none flex items-end justify-center px-4 pb-1.5"
+      className="pointer-events-none flex items-end justify-center px-4 pb-2.5"
     >
       <div className="pointer-events-auto flex items-end justify-center">
         {viewer.hand.map((card, idx) => {
           const offset = idx - mid;
-          const rotate = offset * 3.2;
-          const liftY = Math.abs(offset) * 5;
+          const rotate = offset * 1.8;
+          const liftY = Math.abs(offset) * 2.2;
           const playable =
             canPlayNow &&
             (card.type === 'quest' || (card.type === 'upgrade' && active.rage >= card.rageCost));
           return (
             <div
               key={card.id}
-              className="relative -mx-2 transition-transform duration-150 hover:z-30 hover:-translate-y-7 hover:rotate-0"
+              className="relative -mx-1.5 transition-transform duration-150 hover:z-30 hover:-translate-y-5 hover:rotate-0"
               style={{
                 transform: `translateY(${liftY}px) rotate(${rotate}deg)`,
                 zIndex: 10 + idx,

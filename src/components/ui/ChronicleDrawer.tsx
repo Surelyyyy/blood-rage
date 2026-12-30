@@ -17,7 +17,7 @@ export const ChronicleDrawer: React.FC = () => {
   return (
     <aside
       id="chronicle-drawer"
-      className="norse-panel fixed bottom-0 right-0 top-14 z-40 flex w-80 flex-col border-l border-bronze-500/45 shadow-2xl"
+      className="norse-panel fixed bottom-0 right-0 top-12 z-40 flex w-80 flex-col border-l border-bronze-500/45 shadow-2xl"
     >
       <div className="flex items-center justify-between border-b border-bronze-500/35 px-4 py-3">
         <div className="flex items-center gap-2">

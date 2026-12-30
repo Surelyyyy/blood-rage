@@ -226,6 +226,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       game: next,
       cameraPreset: nextCam,
       activeCombatFocusId: nextFocus,
+      hoveredCard: null,
       ...(shouldResetSelection
         ? { selectedActionMode: 'idle', selectedCardId: null, selectedFigureIds: [] }
         : {}),
@@ -269,14 +270,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   clearSelection: () => set({ selectedActionMode: 'idle', selectedCardId: null, selectedFigureIds: [] }),
   setHoveredCard: (info) => set({ hoveredCard: info }),
-  setInspectedClanId: (clanId) => set({ inspectedClanId: clanId }),
+  setInspectedClanId: (clanId) => set({ inspectedClanId: clanId, hoveredCard: null }),
   setCameraPreset: (preset) => set({ cameraPreset: preset }),
   setMeshMode: (mode) => set({ meshMode: mode }),
   toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
-  setShowChronicle: (v) => set({ showChronicle: v }),
-  setShowRules: (v) => set({ showRules: v }),
-  setDraftPeekBoard: (v) => set({ draftPeekBoard: v }),
-  acknowledgeHotseat: (playerId) => set({ hotseatAcknowledgedFor: playerId }),
+  setShowChronicle: (v) => set({ showChronicle: v, hoveredCard: null }),
+  setShowRules: (v) => set({ showRules: v, hoveredCard: null }),
+  setDraftPeekBoard: (v) => set({ draftPeekBoard: v, hoveredCard: null }),
+  acknowledgeHotseat: (playerId) => set({ hotseatAcknowledgedFor: playerId, hoveredCard: null }),
 
   scheduleAIIfNeeded: () => {
     clearAITimer();

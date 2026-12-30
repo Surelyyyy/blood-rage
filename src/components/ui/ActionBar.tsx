@@ -125,7 +125,7 @@ export const ActionBar: React.FC = () => {
             <Users className="h-3 w-3" /> {onBoard}/{active.stats.horns}
           </span>
         </div>
-        <span className="truncate text-[11px] font-medium text-parchment-300">
+        <span className="truncate rounded bg-black/35 px-2 py-0.5 text-[11px] font-medium text-parchment-100">
           {promptText}
         </span>
       </div>

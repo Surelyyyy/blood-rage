@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Flame, Shield, Skull, Sparkles, Swords } from 'lucide-react';
 import { resolveCardArt } from '../../assets/assetManifest';
 import type { Card } from '../../engine/types';
@@ -41,7 +41,7 @@ const TYPE_STYLES: Record<
 };
 
 const SIZE_CLASSES: Record<NonNullable<NorseCardProps['size']>, string> = {
-  xs: 'w-[106px] h-[152px] text-[8px]',
+  xs: 'w-[104px] h-[142px] text-[8px]',
   sm: 'w-[138px] h-[196px] text-[10px]',
   md: 'w-[162px] h-[232px] text-[11px]',
   lg: 'w-[248px] h-[356px] text-[13px]',
@@ -65,6 +65,14 @@ export const NorseCard: React.FC<NorseCardProps> = ({
   const artSrc = resolveCardArt(card.id, card.artKey);
   const isMonster = card.subtype === 'monster';
 
+  useEffect(() => {
+    return () => {
+      if (!disableInspector && useGameStore.getState().hoveredCard?.card.id === card.id) {
+        setHoveredCard(null);
+      }
+    };
+  }, [card.id, disableInspector, setHoveredCard]);
+
   const handleMove = (e: React.MouseEvent) => {
     if (disableInspector || size === 'lg') return;
     setHoveredCard({ card, x: e.clientX, y: e.clientY });
@@ -77,10 +85,12 @@ export const NorseCard: React.FC<NorseCardProps> = ({
       draggable={draggable && !disabled}
       onDragStart={(e) => {
         if (disabled) return;
+        setHoveredCard(null);
         e.dataTransfer.setData('text/plain', card.id);
         onDragStart?.(e, card);
       }}
       onClick={() => {
+        setHoveredCard(null);
         if (!disabled) onClick?.();
       }}
       onMouseEnter={handleMove}

@@ -58,7 +58,12 @@ const ClanMat3D: React.FC<{ player: PlayerState }> = ({ player }) => {
       {/* Mat Surface Texture */}
       <mesh position={[0, 0.084, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[MAT_W - 0.08, MAT_D - 0.08]} />
-        <meshStandardMaterial map={tex ?? undefined} color={tex ? '#ffffff' : clan.darkColor} roughness={0.68} />
+        <meshStandardMaterial
+          key={tex ? tex.uuid : 'clan-loading'}
+          map={tex ?? undefined}
+          color={tex ? '#ffffff' : clan.darkColor}
+          roughness={0.68}
+        />
       </mesh>
       {/* Active Stat Track Cubes */}
       <mesh position={[rageX, 0.14, -0.58]} castShadow>
@@ -107,8 +112,8 @@ export const TableEnvironment3D: React.FC<{ game: GameState | null }> = ({ game 
         intensity={1.55}
         color="#ffe8c2"
         castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
         shadow-camera-left={-12}
         shadow-camera-right={12}
         shadow-camera-top={12}
@@ -149,7 +154,12 @@ export const TableEnvironment3D: React.FC<{ game: GameState | null }> = ({ game 
         </mesh>
         <mesh position={[0, 0.105, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[4.1, 2.5]} />
-          <meshStandardMaterial map={valhallaTex ?? undefined} color={valhallaTex ? '#ffffff' : '#3a2815'} roughness={0.62} />
+          <meshStandardMaterial
+            key={valhallaTex ? valhallaTex.uuid : 'valhalla-loading'}
+            map={valhallaTex ?? undefined}
+            color={valhallaTex ? '#ffffff' : '#3a2815'}
+            roughness={0.62}
+          />
         </mesh>
       </group>
 
@@ -161,7 +171,12 @@ export const TableEnvironment3D: React.FC<{ game: GameState | null }> = ({ game 
         </mesh>
         <mesh position={[0, 0.105, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[4.1, 2.5]} />
-          <meshStandardMaterial map={ageTex ?? undefined} color={ageTex ? '#ffffff' : '#2e1612'} roughness={0.62} />
+          <meshStandardMaterial
+            key={ageTex ? ageTex.uuid : 'age-loading'}
+            map={ageTex ?? undefined}
+            color={ageTex ? '#ffffff' : '#2e1612'}
+            roughness={0.62}
+          />
         </mesh>
         {/* Glowing Age Ring Marker */}
         <mesh position={[ageX, 0.13, 0.05]} rotation={[-Math.PI / 2, 0, 0]}>

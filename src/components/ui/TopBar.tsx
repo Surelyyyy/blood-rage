@@ -55,23 +55,23 @@ export const TopBar: React.FC = () => {
   return (
     <header
       id="game-topbar"
-      className="wood-grain-bar fixed left-0 right-0 top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-bronze-500/40 px-3 backdrop-blur-sm"
+      className="wood-grain-bar fixed left-0 right-0 top-0 z-30 flex h-12 items-center justify-between gap-2 border-b border-bronze-500/40 px-2.5 backdrop-blur-sm"
     >
       {/* Left: Title + Age/Phase */}
-      <div className="flex items-center gap-2">
-        <div className="flex items-center gap-1.5 rounded-lg border border-bronze-500/45 bg-oak-900/90 px-2.5 py-1">
-          <Swords className="h-4 w-4 text-runegold-400" />
-          <span className="font-display text-xs font-bold tracking-wider text-runegold-300">
-            AGE {ROMAN_AGE[game.age]} / III
+      <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex items-center gap-1 whitespace-nowrap rounded-lg border border-bronze-500/45 bg-oak-900/90 px-2 py-1">
+          <Swords className="h-3.5 w-3.5 shrink-0 text-runegold-400" />
+          <span className="font-display text-[11px] font-bold tracking-wider text-runegold-300">
+            AGE {ROMAN_AGE[game.age]}/III
           </span>
         </div>
-        <div className="hidden rounded-lg border border-crimson-500/40 bg-crimson-900/55 px-2.5 py-1 text-[11px] font-bold tracking-wider text-parchment-100 sm:block">
+        <div className="hidden whitespace-nowrap rounded-lg border border-crimson-500/40 bg-crimson-900/55 px-2 py-1 text-[10px] font-bold tracking-wider text-parchment-100 lg:block">
           {PHASE_LABELS[game.phase] || game.phase}
         </div>
       </div>
 
       {/* Center: 4-Clan Scoreboard Pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto py-1">
+      <div className="flex min-w-0 items-center gap-1 py-0.5">
         {game.players.map((p) => {
           const clan = CLAN_META[p.clanId];
           const isTurn = game.phase === 'ACTION' && activePlayer.id === p.id;
@@ -82,25 +82,25 @@ export const TopBar: React.FC = () => {
               type="button"
               onClick={() => setInspectedClanId(p.clanId)}
               title={`Inspect ${clan.title} Mat (${p.isAI ? 'AI' : 'Human'})`}
-              className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs transition-all ${
+              className={`flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-1.5 py-0.5 text-[11px] transition-all ${
                 isTurn
-                  ? 'border-runegold-300 bg-oak-700/95 shadow-[0_0_12px_rgba(226,182,89,0.45)]'
+                  ? 'border-runegold-300 bg-oak-700/95 shadow-[0_0_10px_rgba(226,182,89,0.45)]'
                   : 'border-bronze-500/30 bg-oak-900/80 hover:border-runegold-400/70'
               } ${p.passed ? 'opacity-60' : ''}`}
             >
               <span
-                className="inline-block h-2.5 w-2.5 rounded-full border border-white/40"
+                className="inline-block h-2 w-2 shrink-0 rounded-full border border-white/40"
                 style={{ backgroundColor: clan.color }}
               />
               <span className="font-display hidden font-bold text-parchment-100 md:inline">
                 {clan.name}
               </span>
               <span className="flex items-center gap-0.5 font-bold text-runegold-300" title="Glory">
-                <Sparkles className="h-3 w-3" />
+                <Sparkles className="h-2.5 w-2.5" />
                 {p.glory}
               </span>
               <span className="flex items-center gap-0.5 text-orange-300" title="Rage">
-                <Flame className="h-3 w-3" />
+                <Flame className="h-2.5 w-2.5" />
                 {p.rage}
               </span>
             </button>
@@ -109,16 +109,16 @@ export const TopBar: React.FC = () => {
       </div>
 
       {/* Right: Camera Presets + Utility Controls */}
-      <div className="flex items-center gap-1">
-        <div className="hidden items-center gap-1 rounded-lg border border-bronze-500/30 bg-oak-950/70 p-0.5 lg:flex">
-          <Camera className="ml-1 h-3.5 w-3.5 text-bronze-400" />
+      <div className="flex shrink-0 items-center gap-1">
+        <div className="hidden items-center gap-0.5 whitespace-nowrap rounded-lg border border-bronze-500/30 bg-oak-950/70 p-0.5 lg:flex">
+          <Camera className="ml-1 h-3 w-3 shrink-0 text-bronze-400" />
           {camButtons.map((cb) => (
             <button
               key={cb.id}
               id={`btn-cam-${cb.id}`}
               type="button"
               onClick={() => setCameraPreset(cb.id)}
-              className={`rounded px-2 py-0.5 text-[11px] font-semibold transition ${
+              className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-semibold transition ${
                 cameraPreset === cb.id
                   ? 'bg-bronze-600 text-parchment-100'
                   : 'text-parchment-300 hover:bg-oak-700 hover:text-parchment-100'

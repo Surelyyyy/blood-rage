@@ -208,6 +208,7 @@ export const MidgardBoard3D: React.FC<{ game: GameState | null }> = ({ game }) =
       <mesh position={[0, BOARD_TOP_Y + 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[MIDGARD_SIZE, MIDGARD_SIZE]} />
         <meshStandardMaterial
+          key={mapTex ? mapTex.uuid : 'map-loading'}
           map={mapTex ?? undefined}
           color={mapTex ? '#ffffff' : '#1b3142'}
           roughness={0.72}

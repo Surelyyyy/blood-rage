@@ -4,7 +4,11 @@ import { NorseCard } from './NorseCard';
 
 export const CardInspector: React.FC = () => {
   const hovered = useGameStore((s) => s.hoveredCard);
+  const phase = useGameStore((s) => s.game?.phase);
   if (!hovered) return null;
+  if (phase === 'PILLAGE_RESOLVE' || phase === 'QUEST_RESOLUTION' || phase === 'RAGNAROK' || phase === 'GAME_OVER') {
+    return null;
+  }
 
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
   const vh = typeof window !== 'undefined' ? window.innerHeight : 720;
