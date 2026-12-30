@@ -12,13 +12,13 @@ export default defineConfig({
   build: {
     target: 'es2020',
     sourcemap: false,
-    chunkSizeWarningLimit: 900,
+    chunkSizeWarningLimit: 950,
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three'],
-          r3f: ['@react-three/fiber', '@react-three/drei'],
-          vendor: ['react', 'react-dom', 'zustand', 'lucide-react'],
+        manualChunks(id) {
+          if (id.includes('node_modules/three/')) return 'three';
+          if (id.includes('node_modules/@react-three/') || id.includes('node_modules/three-stdlib')) return 'r3f';
+          if (id.includes('node_modules/lucide-react')) return 'icons';
         },
       },
     },
