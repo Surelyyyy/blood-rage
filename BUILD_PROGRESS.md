@@ -25,13 +25,13 @@ A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blo
 - [x] Git commit: `Phase 2: Asset fetcher, CC0 3D GLB models, procedural fallbacks, board/card SVGs, and 96-card Age I-III deck`
 
 ### Phase 3: Core Game Rules Engine (`src/engine/`), AI Bot Logic, Zustand Store, and Unit Tests
-- [ ] Create `src/engine/types.ts` and `src/engine/boardData.ts`
-- [ ] Create `src/engine/gameEngine.ts` (setup, Gods' Gifts draft, Action phase, Call to Battle, Combat & Pillage, Quests, Ragnarok, Valhalla Release, Age progression, End-Game scoring)
-- [ ] Create `src/engine/aiBot.ts` (Normal & Hard difficulty tactical AI)
-- [ ] Create `src/store/gameStore.ts` (Zustand store, UI selection state, AI scheduler, localStorage save/resume)
-- [ ] Create `src/engine/__tests__/gameEngine.test.ts` (comprehensive Vitest suite including full 3-Age AI-vs-AI simulation)
-- [ ] Run `npm test` and `npm run build` cleanly
-- [ ] Git commit: `Phase 3: Core Blood Rage rules engine, AI bots, Zustand store, and Vitest test suite`
+- [x] Create `src/engine/types.ts` and `src/engine/boardData.ts`
+- [x] Create `src/engine/gameEngine.ts` (setup, Gods' Gifts draft, Action phase, Call to Battle, Combat & Pillage, Quests, Ragnarok, Valhalla Release, Age progression, End-Game scoring)
+- [x] Create `src/engine/aiBot.ts` (Normal & Hard difficulty tactical AI)
+- [x] Create `src/store/gameStore.ts` (Zustand store, UI selection state, AI scheduler, localStorage save/resume)
+- [x] Create `src/engine/__tests__/gameEngine.test.ts` (comprehensive Vitest suite including full 3-Age AI-vs-AI simulation)
+- [x] Run `npm test` and `npm run build` cleanly
+- [x] Git commit: `Phase 3: Core Blood Rage rules engine, AI bots, Zustand store, and Vitest test suite`
 
 ### Phase 4: 3D Tabletop Scene
 - [ ] Create `src/assets/svgTextureLoader.ts` (high-res offscreen `<canvas>` rasterizer with max anisotropy + fallback)
@@ -61,7 +61,8 @@ A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blo
 ## Key File Paths
 - **Phase 1:** `BUILD_PROGRESS.md`, `.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `tailwind.config.js`, `postcss.config.js`, `vercel.json`, `index.html`, `src/index.css`, `src/main.tsx`, `src/App.tsx`
 - **Phase 2:** `scripts/fetch-assets.mjs`, `public/assets/manifest.json`, `public/assets/models/*.glb` (9 CC0 models), `public/assets/board/*.svg` (7 textures), `public/assets/cards/*.svg` (21 artworks + 3 backs), `src/data/cards.json` (96 cards), `src/assets/assetManifest.ts`, `src/components/three/ProceduralMiniatures.tsx`
+- **Phase 3:** `src/engine/types.ts`, `src/engine/boardData.ts`, `src/engine/gameEngine.ts`, `src/engine/aiBot.ts`, `src/store/gameStore.ts`, `src/engine/__tests__/gameEngine.test.ts`
 
 ## Current Status
-- **Active Phase:** Phase 3
-- **Next Step:** Create `src/engine/types.ts`, `src/engine/boardData.ts`, `src/engine/gameEngine.ts`, `src/engine/aiBot.ts`, `src/store/gameStore.ts`, and `src/engine/__tests__/gameEngine.test.ts`.
+- **Active Phase:** Phase 4
+- **Next Step:** Build `src/assets/svgTextureLoader.ts`, `ModelErrorBoundary.tsx`, `Miniature3D.tsx`, `MidgardBoard3D.tsx`, `TableEnvironment3D.tsx`, `CameraRig.tsx`, and `TabletopCanvas.tsx`.
