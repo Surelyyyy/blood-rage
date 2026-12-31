@@ -69,3 +69,6 @@ A complete, zero-config Vercel-deployable 3D tabletop web game inspired by **Blo
 ## Current Status
 - **Active Phase:** COMPLETE
 - **Next Step:** Ready to push to GitHub and deploy directly to Vercel.
+
+## Deployment
+- [x] Live on Vercel: https://blood-rage.vercel.app (project `blood-rage`, source https://github.com/Surelyyyy/blood-rage). Build clones the public repo and runs `npm run vercel-build`; redeploy via `create_deployment` with the same wrapper or connect the Vercel GitHub app for auto-deploys.
