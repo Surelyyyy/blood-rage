@@ -137,21 +137,25 @@ export const Miniature3D: React.FC<Miniature3DProps> = ({
         }
       }}
     >
-      {/* Colored Clan Base Ring */}
+      {/* Authentic CMON Clip-On Colored Clan Collar Ring + Charcoal Pedestal */}
       <mesh position={[0, baseHeight / 2, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[baseRadius, baseRadius * 1.08, baseHeight, 20]} />
+        <cylinderGeometry args={[baseRadius * 0.88, baseRadius * 0.92, baseHeight, 20]} />
+        <meshStandardMaterial color="#34312e" roughness={0.62} metalness={0.18} />
+      </mesh>
+      <mesh position={[0, baseHeight * 0.45, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
+        <torusGeometry args={[baseRadius * 0.96, baseHeight * 0.56, 10, 24]} />
         <meshStandardMaterial
           color={clan.color}
-          roughness={0.42}
-          metalness={0.25}
+          roughness={0.34}
+          metalness={0.16}
           emissive={selected ? '#f0ce7c' : clan.color}
           emissiveIntensity={selected ? 0.55 : 0.08}
         />
       </mesh>
       {/* Metallic Rim Accent (Gold crown for Leader, Bronze for Monsters) */}
       {(isLeader || isMonster || selected) && (
-        <mesh position={[0, baseHeight + 0.008, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[baseRadius * 0.96, selected ? 0.028 : 0.018, 8, 24]} />
+        <mesh position={[0, baseHeight + 0.009, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[baseRadius * 0.92, selected ? 0.026 : 0.017, 8, 24]} />
           <meshStandardMaterial
             color={selected ? '#ffe07d' : isLeader ? '#e2b659' : '#b88946'}
             emissive={selected ? '#ffcf4d' : isLeader ? '#755312' : '#000000'}

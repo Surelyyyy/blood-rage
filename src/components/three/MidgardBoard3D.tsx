@@ -2,69 +2,53 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { getManifestSync } from '../../assets/assetManifest';
-import { loadSvgCanvasTexture } from '../../assets/svgTextureLoader';
+import { loadMidgardBoardTexture } from '../../assets/svgTextureLoader';
 import {
   ALL_FJORD_IDS,
   ALL_PROVINCE_IDS,
   FJORD_DEFS,
   MIDGARD_SIZE,
   PROVINCE_DEFS,
+  getGloryTrackPosition,
 } from '../../engine/boardData';
 import {
   getValidInvadeTargets,
   getValidMarchTargets,
   getValidPillageTargets,
 } from '../../engine/gameEngine';
-import type { GameState, LocationId, ProvinceId } from '../../engine/types';
+import { CLAN_META, type GameState, type LocationId, type ProvinceId } from '../../engine/types';
 import { useGameStore } from '../../store/gameStore';
 
 const BOARD_TOP_Y = 0.26;
 
-const YggdrasilTree: React.FC = () => {
+const YggdrasilRunicCrest: React.FC = () => {
+  const crystalRef = useRef<THREE.Mesh>(null);
+  useFrame(({ clock }) => {
+    if (!crystalRef.current) return;
+    const t = clock.getElapsedTime();
+    crystalRef.current.rotation.y = t * 0.9;
+    crystalRef.current.position.y = 0.72 + Math.sin(t * 2.1) * 0.06;
+  });
+
   return (
-    <group position={[0, BOARD_TOP_Y, 0]}>
-      {/* Golden-rooted stone dais */}
-      <mesh position={[0, 0.04, 0]} receiveShadow>
-        <cylinderGeometry args={[0.56, 0.64, 0.08, 12]} />
-        <meshStandardMaterial color="#3c3428" roughness={0.85} />
+    <group position={[-0.07, BOARD_TOP_Y, 0.03]}>
+      {/* Low-profile golden World-Tree boundary ring so painted artwork stays crisp */}
+      <mesh position={[0, 0.014, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.18, 1.25, 48]} />
+        <meshStandardMaterial color="#e2b659" emissive="#805b16" emissiveIntensity={0.35} metalness={0.8} roughness={0.3} />
       </mesh>
-      {/* Twisted Trunk */}
-      <mesh position={[0, 0.56, 0]} castShadow>
-        <cylinderGeometry args={[0.14, 0.28, 1.05, 8]} />
-        <meshStandardMaterial color="#593e25" roughness={0.92} />
-      </mesh>
-      {/* Roots */}
-      {[0, 1, 2, 3, 4, 5].map((i) => {
-        const a = (i / 6) * Math.PI * 2;
-        return (
-          <mesh
-            key={i}
-            position={[Math.cos(a) * 0.28, 0.12, Math.sin(a) * 0.28]}
-            rotation={[Math.sin(a) * 0.45, -a, -Math.cos(a) * 0.45]}
-            castShadow
-          >
-            <cylinderGeometry args={[0.045, 0.09, 0.36, 6]} />
-            <meshStandardMaterial color="#6b4a2b" roughness={0.88} />
-          </mesh>
-        );
-      })}
-      {/* Canopy Clusters */}
-      <mesh position={[0, 1.18, 0]} castShadow>
-        <dodecahedronGeometry args={[0.52, 1]} />
-        <meshStandardMaterial color="#2f5936" roughness={0.78} />
-      </mesh>
-      <mesh position={[0.32, 1.06, 0.2]} castShadow>
-        <dodecahedronGeometry args={[0.34, 0]} />
-        <meshStandardMaterial color="#3b6b3e" roughness={0.78} />
-      </mesh>
-      <mesh position={[-0.3, 1.08, -0.22]} castShadow>
-        <dodecahedronGeometry args={[0.32, 0]} />
-        <meshStandardMaterial color="#274b2d" roughness={0.78} />
-      </mesh>
-      {/* Golden runic aura crystal */}
-      <mesh position={[0, 1.72, 0]}>
-        <octahedronGeometry args={[0.12, 0]} />
-        <meshStandardMaterial color="#f0ce7c" emissive="#d99d26" emissiveIntensity={0.9} metalness={0.6} roughness={0.2} />
+      {/* Floating golden rune crystal */}
+      <mesh ref={crystalRef} position={[0, 0.72, 0]}>
+        <octahedronGeometry args={[0.14, 0]} />
+        <meshStandardMaterial
+          color="#ffe085"
+          emissive="#d99d26"
+          emissiveIntensity={0.85}
+          metalness={0.75}
+          roughness={0.2}
+          transparent
+          opacity={0.92}
+        />
       </mesh>
     </group>
   );
@@ -82,21 +66,21 @@ const DoomBrazier: React.FC<{ x: number; z: number }> = ({ x, z }) => {
       flameRef.current.rotation.y = t * 1.4;
     }
     if (lightRef.current) {
-      lightRef.current.intensity = 2.0 + Math.sin(t * 8.1) * 0.45;
+      lightRef.current.intensity = 1.9 + Math.sin(t * 8.1) * 0.45;
     }
   });
 
   return (
-    <group position={[x, BOARD_TOP_Y + 0.02, z]}>
-      <mesh position={[0, 0.16, 0]} castShadow>
-        <cylinderGeometry args={[0.16, 0.11, 0.32, 8]} />
+    <group position={[x, BOARD_TOP_Y + 0.04, z]}>
+      <mesh position={[0, 0.12, 0]} castShadow>
+        <cylinderGeometry args={[0.16, 0.12, 0.24, 8]} />
         <meshStandardMaterial color="#2e2926" metalness={0.75} roughness={0.4} />
       </mesh>
-      <mesh ref={flameRef} position={[0, 0.42, 0]}>
-        <coneGeometry args={[0.15, 0.38, 7]} />
+      <mesh ref={flameRef} position={[0, 0.36, 0]}>
+        <coneGeometry args={[0.14, 0.34, 7]} />
         <meshBasicMaterial color="#ff6e24" />
       </mesh>
-      <pointLight ref={lightRef} position={[0, 0.65, 0]} color="#ff6e24" distance={3.5} intensity={2.0} />
+      <pointLight ref={lightRef} position={[0, 0.56, 0]} color="#ff6e24" distance={3.2} intensity={1.9} />
     </group>
   );
 };
@@ -112,13 +96,13 @@ const TargetPulseRing: React.FC<{
   useFrame(({ clock }) => {
     if (!ref.current) return;
     const t = clock.getElapsedTime();
-    const s = 1 + Math.sin(t * 4.5) * 0.05;
+    const s = 1 + Math.sin(t * 4.5) * 0.045;
     ref.current.scale.setScalar(hovered ? s * 1.07 : s);
   });
   return (
-    <mesh ref={ref} position={[x, BOARD_TOP_Y + 0.03, z]} rotation={[-Math.PI / 2, 0, 0]}>
-      <ringGeometry args={[radius * 0.84, radius, 32]} />
-      <meshBasicMaterial color={color} transparent opacity={hovered ? 0.92 : 0.65} side={THREE.DoubleSide} />
+    <mesh ref={ref} position={[x, BOARD_TOP_Y + 0.032, z]} rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[radius * 0.85, radius, 32]} />
+      <meshBasicMaterial color={color} transparent opacity={hovered ? 0.94 : 0.68} side={THREE.DoubleSide} />
     </mesh>
   );
 };
@@ -135,7 +119,7 @@ export const MidgardBoard3D: React.FC<{ game: GameState | null }> = ({ game }) =
 
   useEffect(() => {
     const manifest = getManifestSync();
-    loadSvgCanvasTexture(manifest.board.midgard, 2048, 2048, 'MIDGARD', '#132535').then(setMapTex);
+    loadMidgardBoardTexture(manifest.board.midgardTiles, manifest.board.midgard).then(setMapTex);
   }, []);
 
   const activePlayer = game && game.phase === 'ACTION' ? game.players[game.activePlayerIndex] : null;
@@ -190,6 +174,22 @@ export const MidgardBoard3D: React.FC<{ game: GameState | null }> = ({ game }) =
 
   const currentDoomId = game ? game.doomedProvinces[game.age - 1] : null;
 
+  // Stack Glory discs cleanly if multiple clans share the same Glory step
+  const gloryMarkers = useMemo(() => {
+    if (!game) return [];
+    const counts = new Map<number, number>();
+    return game.players.map((p) => {
+      const slot = ((Math.max(0, Math.floor(p.glory)) % 100) + 100) % 100;
+      const stackIdx = counts.get(slot) ?? 0;
+      counts.set(slot, stackIdx + 1);
+      return {
+        playerId: p.id,
+        clanId: p.clanId,
+        pos: getGloryTrackPosition(p.glory, stackIdx),
+      };
+    });
+  }, [game]);
+
   return (
     <group>
       {/* Heavy Wooden Frame Base */}
@@ -204,22 +204,40 @@ export const MidgardBoard3D: React.FC<{ game: GameState | null }> = ({ game }) =
           <meshStandardMaterial color="#b88946" metalness={0.78} roughness={0.32} />
         </mesh>
       ))}
-      {/* Map Top Surface */}
+      {/* Physical Blood Rage Map Top Surface */}
       <mesh position={[0, BOARD_TOP_Y + 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[MIDGARD_SIZE, MIDGARD_SIZE]} />
         <meshStandardMaterial
           key={mapTex ? mapTex.uuid : 'map-loading'}
           map={mapTex ?? undefined}
           color={mapTex ? '#ffffff' : '#1b3142'}
-          roughness={0.72}
-          metalness={0.06}
+          roughness={0.76}
+          metalness={0.04}
         />
       </mesh>
 
-      {/* Center World Tree */}
-      <YggdrasilTree />
+      {/* Low-profile Yggdrasil Runic Crest (does not obscure printed map art) */}
+      <YggdrasilRunicCrest />
 
-      {/* Province Markers, Pillage Tokens, Doom & Ruins */}
+      {/* Perimeter 0..99 Glory Track Clan Marker Discs */}
+      {gloryMarkers.map((gm) => (
+        <group key={gm.playerId} position={gm.pos}>
+          <mesh castShadow receiveShadow>
+            <cylinderGeometry args={[0.16, 0.17, 0.06, 18]} />
+            <meshStandardMaterial
+              color={CLAN_META[gm.clanId].color}
+              roughness={0.35}
+              metalness={0.28}
+            />
+          </mesh>
+          <mesh position={[0, 0.032, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <ringGeometry args={[0.11, 0.15, 18]} />
+            <meshStandardMaterial color="#e2b659" metalness={0.8} roughness={0.25} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Province Markers, Square Pillage Tokens, Doom & Ruins */}
       {ALL_PROVINCE_IDS.map((pid) => {
         const def = PROVINCE_DEFS[pid];
         const ps = game?.provinces[pid];
@@ -227,21 +245,18 @@ export const MidgardBoard3D: React.FC<{ game: GameState | null }> = ({ game }) =
         const isPillaged = Boolean(ps?.pillaged);
         const isDoomed = currentDoomId === pid && !isDestroyed;
         const highlight = highlightedTargets.get(pid);
+        const [tokX, tokZ] = def.pillageTokenPos;
+
         const rewardColor =
           def.reward.kind === 'rage'
-            ? '#e05d44'
+            ? '#c93828'
             : def.reward.kind === 'axes'
-            ? '#e2b659'
+            ? '#2d6fa8'
             : def.reward.kind === 'horns'
-            ? '#64b8f0'
+            ? '#5e6d75'
             : def.reward.kind === 'all_stats'
-            ? '#ffe07d'
-            : '#c7a4e8';
-
-        // Offset pillage token cleanly outside miniature ring center
-        const angle = Math.atan2(def.z, def.x);
-        const tokX = pid === 'yggdrasil' ? 0.92 : def.x + Math.cos(angle) * 0.72;
-        const tokZ = pid === 'yggdrasil' ? 0.88 : def.z + Math.sin(angle) * 0.72;
+            ? '#708c3b'
+            : '#e8dcc0';
 
         return (
           <group key={pid}>
@@ -277,33 +292,46 @@ export const MidgardBoard3D: React.FC<{ game: GameState | null }> = ({ game }) =
               />
             )}
 
-            {/* Pillage Token Disc */}
+            {/* Authentic Square Pillage Token Socket Tile */}
             {!isDestroyed && (
-              <group position={[tokX, BOARD_TOP_Y + 0.04, tokZ]}>
+              <group position={[tokX, BOARD_TOP_Y + 0.032, tokZ]}>
                 <mesh castShadow receiveShadow>
-                  <cylinderGeometry args={[0.17, 0.19, 0.06, 16]} />
+                  <boxGeometry args={[0.42, 0.052, 0.42]} />
                   <meshStandardMaterial
-                    color={isPillaged ? '#2b2420' : rewardColor}
-                    metalness={isPillaged ? 0.15 : 0.72}
-                    roughness={isPillaged ? 0.92 : 0.28}
+                    color={isPillaged ? '#241f1c' : rewardColor}
+                    metalness={isPillaged ? 0.18 : 0.42}
+                    roughness={isPillaged ? 0.92 : 0.38}
+                  />
+                </mesh>
+                {/* Raised Inner Emblem Dot / Ring */}
+                <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                  <ringGeometry args={[0.09, 0.14, 16]} />
+                  <meshStandardMaterial
+                    color={isPillaged ? '#4a3d35' : '#f0ce7c'}
+                    metalness={0.75}
+                    roughness={0.28}
                   />
                 </mesh>
               </group>
             )}
 
-            {/* Doom Brazier */}
-            {isDoomed && <DoomBrazier x={def.x - Math.cos(angle) * 0.65} z={def.z - Math.sin(angle) * 0.65} />}
+            {/* Doom Brazier right above the doomed province's pillage slot */}
+            {isDoomed && <DoomBrazier x={tokX} z={tokZ} />}
 
-            {/* Destroyed Obsidian Crater */}
+            {/* Destroyed Obsidian Ragnarok Crater */}
             {isDestroyed && (
-              <group position={[def.x, BOARD_TOP_Y + 0.015, def.z]}>
-                <mesh rotation={[-Math.PI / 2, 0, 0]}>
-                  <circleGeometry args={[def.radius * 0.88, 16]} />
-                  <meshStandardMaterial color="#181210" roughness={0.95} />
+              <group position={[tokX, BOARD_TOP_Y + 0.025, tokZ]}>
+                <mesh castShadow receiveShadow>
+                  <cylinderGeometry args={[0.56, 0.62, 0.05, 24]} />
+                  <meshStandardMaterial color="#1f1410" roughness={0.94} />
                 </mesh>
-                <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-                  <ringGeometry args={[def.radius * 0.25, def.radius * 0.34, 8]} />
-                  <meshBasicMaterial color="#c9401a" transparent opacity={0.78} />
+                <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.028, 0]}>
+                  <circleGeometry args={[0.44, 24]} />
+                  <meshBasicMaterial color="#c94318" transparent opacity={0.86} />
+                </mesh>
+                <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
+                  <ringGeometry args={[0.36, 0.50, 24]} />
+                  <meshStandardMaterial color="#3b1b12" roughness={0.85} />
                 </mesh>
               </group>
             )}

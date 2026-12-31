@@ -64,18 +64,18 @@ export type UnitType =
 
 export type MonsterUnitType = Exclude<UnitType, 'warrior' | 'leader' | 'ship'>;
 
-export type RegionId = 'alfheim' | 'jotunheim' | 'muspelheim' | 'yggdrasil';
+export type RegionId = 'manheim' | 'alfheim' | 'jotunheim' | 'yggdrasil';
 
 export type ProvinceId =
   | 'yggdrasil'
-  | 'alfheim_west'
-  | 'alfheim_north'
-  | 'alfheim_east'
-  | 'jotun_north'
-  | 'jotun_east'
-  | 'jotun_south'
-  | 'muspel_east'
-  | 'muspel_south';
+  | 'myrkulor'
+  | 'elvagar'
+  | 'angerboda'
+  | 'muspelheim'
+  | 'horgr'
+  | 'utgard'
+  | 'andlang'
+  | 'gimle';
 
 export type FjordId = 'fjord_nw' | 'fjord_ne' | 'fjord_se' | 'fjord_sw';
 
@@ -96,6 +96,8 @@ export interface ProvinceDef {
   z: number;
   radius: number;
   capacity: number;
+  pillageTokenPos: [number, number];
+  villageSlots: Array<[number, number]>;
   adjacentProvinces: ProvinceId[];
   adjacentFjords: FjordId[];
   reward: PillageReward;

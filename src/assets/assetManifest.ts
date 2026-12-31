@@ -16,6 +16,7 @@ export interface AssetManifest {
   models: Record<string, ModelAssetEntry>;
   board: {
     midgard: string;
+    midgardTiles?: string[];
     valhalla: string;
     ageTrack: string;
     clanMats: Record<string, string>;
@@ -43,6 +44,12 @@ const DEFAULT_MANIFEST: AssetManifest = {
   },
   board: {
     midgard: '/assets/board/midgard-map.svg',
+    midgardTiles: [
+      '/assets/board/midgard-q00.webp',
+      '/assets/board/midgard-q10.webp',
+      '/assets/board/midgard-q01.webp',
+      '/assets/board/midgard-q11.webp',
+    ],
     valhalla: '/assets/board/valhalla-board.svg',
     ageTrack: '/assets/board/age-ragnarok-track.svg',
     clanMats: {

@@ -431,61 +431,69 @@ function buildValhallaBoardSvg() {
   let arches = '';
   for (let i = 0; i < 6; i++) {
     const x = 110 + i * 140;
-    arches += `<path d="M ${x} 490 L ${x} 245 Q ${x + 56} 180 ${x + 112} 245 L ${x + 112} 490 Z" fill="rgba(226,182,89,0.08)" stroke="#cfa05c" stroke-width="3"/>`;
+    arches += `<path d="M ${x} 500 L ${x} 245 Q ${x + 56} 175 ${x + 112} 245 L ${x + 112} 500 Z" fill="rgba(255,215,130,0.12)" stroke="#e6ba64" stroke-width="3"/>`;
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="640" viewBox="0 0 1024 640">
   <defs>
-    <radialGradient id="valGlow" cx="50%" cy="42%" r="68%">
-      <stop offset="0%" stop-color="#694e22"/>
-      <stop offset="55%" stop-color="#352714"/>
-      <stop offset="100%" stop-color="#19120b"/>
+    <linearGradient id="bifrostSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0c878"/>
+      <stop offset="32%" stop-color="#a86a28"/>
+      <stop offset="72%" stop-color="#3c2614"/>
+      <stop offset="100%" stop-color="#140e09"/>
+    </linearGradient>
+    <radialGradient id="bifrostSun" cx="22%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#fff1bd" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#e09a3c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2e1d0e" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1024" height="640" fill="url(#valGlow)"/>
-  <rect x="20" y="20" width="984" height="600" rx="18" fill="none" stroke="#e2b659" stroke-width="10"/>
-  <rect x="40" y="40" width="944" height="560" rx="12" fill="none" stroke="#8a652d" stroke-width="3" stroke-dasharray="14 8"/>
+  <rect width="1024" height="640" fill="url(#bifrostSky)"/>
+  <rect width="1024" height="640" fill="url(#bifrostSun)"/>
+  <path d="M 0 380 Q 320 260 1024 310 L 1024 640 L 0 640 Z" fill="rgba(22,15,9,0.72)"/>
+  <rect x="20" y="20" width="984" height="600" rx="14" fill="none" stroke="#e2b659" stroke-width="9"/>
+  <rect x="38" y="38" width="948" height="564" rx="10" fill="none" stroke="#5e401d" stroke-width="3"/>
   ${arches}
-  <text x="512" y="118" fill="#f0ce7c" font-family="serif" font-size="64" font-weight="800" letter-spacing="14" text-anchor="middle">VALHALLA</text>
-  <text x="512" y="156" fill="#d4b980" font-family="serif" font-size="22" letter-spacing="5" text-anchor="middle">HALL OF THE SLAIN · RELEASED AT AGE END</text>
-  <text x="512" y="555" fill="#c9a255" font-family="serif" font-size="24" letter-spacing="6" text-anchor="middle">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ</text>
+  <text x="512" y="114" fill="#fff0c7" font-family="serif" font-size="68" font-weight="800" letter-spacing="16" text-anchor="middle">VALHALLA</text>
+  <text x="512" y="152" fill="#f0d599" font-family="serif" font-size="22" letter-spacing="5" text-anchor="middle">HALL OF THE SLAIN · RELEASED AT AGE END</text>
+  <text x="512" y="562" fill="#e2b659" font-family="serif" font-size="24" letter-spacing="6" text-anchor="middle">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ</text>
 </svg>`;
 }
 
 function buildAgeRagnarokSvg() {
   const ages = [
-    { roman: 'I', label: 'AGE I', doom: '+2 GLORY / FIG', x: 185 },
-    { roman: 'II', label: 'AGE II', doom: '+3 GLORY / FIG', x: 512 },
-    { roman: 'III', label: 'AGE III', doom: '+4 GLORY / FIG', x: 839 },
+    { roman: 'I', label: 'FIRST AGE', doom: '+2 GLORY / FIG', x: 185, bg: '#5a4326' },
+    { roman: 'II', label: 'SECOND AGE', doom: '+3 GLORY / FIG', x: 512, bg: '#6e281d' },
+    { roman: 'III', label: 'THIRD AGE', doom: '+4 GLORY / FIG', x: 839, bg: '#261816' },
   ];
   const slots = ages
     .map(
       (a) => `
     <g>
-      <rect x="${a.x - 135}" y="175" width="270" height="310" rx="16" fill="rgba(26,18,13,0.85)" stroke="#b88946" stroke-width="4"/>
-      <circle cx="${a.x}" cy="272" r="64" fill="#3b1b14" stroke="#e06c4d" stroke-width="5"/>
-      <text x="${a.x}" y="294" fill="#f0ce7c" font-family="serif" font-size="64" font-weight="800" text-anchor="middle">${a.roman}</text>
-      <text x="${a.x}" y="382" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" letter-spacing="4" text-anchor="middle">${a.label}</text>
-      <text x="${a.x}" y="428" fill="#e06c4d" font-family="serif" font-size="20" font-weight="700" letter-spacing="1.5" text-anchor="middle">${a.doom}</text>
-      <text x="${a.x}" y="460" fill="#a89370" font-family="serif" font-size="16" letter-spacing="2" text-anchor="middle">RAGNAROK DOOM</text>
+      <rect x="${a.x - 138}" y="175" width="276" height="316" rx="14" fill="${a.bg}" fill-opacity="0.92" stroke="#d4aa5a" stroke-width="4"/>
+      <circle cx="${a.x}" cy="272" r="64" fill="#1e140e" stroke="#e06c4d" stroke-width="5"/>
+      <text x="${a.x}" y="294" fill="#f2d68f" font-family="serif" font-size="64" font-weight="800" text-anchor="middle">${a.roman}</text>
+      <text x="${a.x}" y="384" fill="#f5e8cf" font-family="serif" font-size="25" font-weight="700" letter-spacing="3" text-anchor="middle">${a.label}</text>
+      <text x="${a.x}" y="428" fill="#ffb38a" font-family="serif" font-size="20" font-weight="700" letter-spacing="1.5" text-anchor="middle">${a.doom}</text>
+      <text x="${a.x}" y="462" fill="#d9c6a3" font-family="serif" font-size="16" letter-spacing="2" text-anchor="middle">RAGNAROK</text>
     </g>`
     )
     .join('');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="640" viewBox="0 0 1024 640">
   <defs>
-    <radialGradient id="ragBg" cx="50%" cy="50%" r="70%">
-      <stop offset="0%" stop-color="#3c1e16"/>
-      <stop offset="100%" stop-color="#140d0a"/>
+    <radialGradient id="ragBg" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#3c2618"/>
+      <stop offset="100%" stop-color="#120d09"/>
     </radialGradient>
   </defs>
   <rect width="1024" height="640" fill="url(#ragBg)"/>
-  <rect x="20" y="20" width="984" height="600" rx="18" fill="none" stroke="#c7543a" stroke-width="8"/>
-  <rect x="38" y="38" width="948" height="564" rx="12" fill="none" stroke="#b88946" stroke-width="3"/>
-  <text x="512" y="108" fill="#f0ce7c" font-family="serif" font-size="52" font-weight="800" letter-spacing="10" text-anchor="middle">AGES &amp; RAGNAROK</text>
-  <text x="512" y="144" fill="#d9876e" font-family="serif" font-size="20" letter-spacing="4" text-anchor="middle">THREE AGES BEFORE THE WORLD BURNS</text>
+  <rect x="20" y="20" width="984" height="600" rx="16" fill="none" stroke="#c99f52" stroke-width="8"/>
+  <rect x="38" y="38" width="948" height="564" rx="10" fill="none" stroke="#8f3626" stroke-width="3"/>
+  <text x="512" y="108" fill="#f5d98e" font-family="serif" font-size="50" font-weight="800" letter-spacing="10" text-anchor="middle">AGE &amp; RAGNAROK</text>
+  <text x="512" y="144" fill="#e6b08a" font-family="serif" font-size="20" letter-spacing="4" text-anchor="middle">THREE AGES OF BLOOD &amp; GLORY</text>
   ${slots}
-  <text x="512" y="558" fill="#c9a255" font-family="serif" font-size="22" letter-spacing="4" text-anchor="middle">STAT MILESTONES AT GAME END: 8–9 = +10 GLORY · 10 = +20 GLORY</text>
+  <text x="512" y="558" fill="#e2b659" font-family="serif" font-size="21" letter-spacing="3.5" text-anchor="middle">END-GAME STAT MILESTONES: 8–9 = +10 GLORY · 10 = +20 GLORY</text>
 </svg>`;
 }
 
@@ -495,53 +503,56 @@ function buildClanMatSvg(clan) {
     let boxes = '';
     for (let i = 0; i < count; i++) {
       const val = start + i;
-      const bx = 260 + i * 74;
+      const bx = 260 + i * 70;
       const isMilestone = val >= 8 && label !== 'RAGE';
       boxes += `
-        <rect x="${bx}" y="${y}" width="60" height="58" rx="8" fill="${isMilestone ? 'rgba(226,182,89,0.22)' : 'rgba(12,9,7,0.72)'}" stroke="${isMilestone ? '#f0ce7c' : colorHex}" stroke-width="3"/>
-        <text x="${bx + 30}" y="${y + 39}" fill="${isMilestone ? '#f0ce7c' : '#e8dcc4'}" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">${val}</text>`;
+        <circle cx="${bx + 28}" cy="${y + 29}" r="26" fill="${isMilestone ? 'rgba(226,182,89,0.28)' : 'rgba(18,14,11,0.82)'}" stroke="${isMilestone ? '#f0ce7c' : colorHex}" stroke-width="3"/>
+        <text x="${bx + 28}" y="${y + 38}" fill="${isMilestone ? '#f5dca0' : '#f0e5cf'}" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">${val}</text>`;
     }
     return `
-      <text x="235" y="${y + 39}" fill="${colorHex}" font-family="serif" font-size="26" font-weight="800" letter-spacing="3" text-anchor="end">${label}</text>
+      <rect x="48" y="${y + 4}" width="194" height="50" rx="6" fill="rgba(16,12,9,0.78)" stroke="${colorHex}" stroke-width="2"/>
+      <text x="145" y="${y + 38}" fill="${colorHex}" font-family="serif" font-size="24" font-weight="800" letter-spacing="3" text-anchor="middle">${label}</text>
       ${boxes}`;
   };
 
-  const slotLabels = ['WARRIOR UPGRADE', 'LEADER UPGRADE', 'SHIP UPGRADE', 'CLAN I', 'CLAN II', 'MONSTERS'];
+  const slotLabels = ['WARRIOR', 'LEADER', 'SHIP', 'CLAN I', 'CLAN II', 'MONSTERS'];
   let slots = '';
   for (let i = 0; i < 6; i++) {
     const sx = 64 + i * 182;
     slots += `
-      <rect x="${sx}" y="476" width="162" height="260" rx="12" fill="rgba(16,12,9,0.76)" stroke="${color}" stroke-width="3" stroke-dasharray="${i >= 3 ? '8 5' : 'none'}"/>
-      <text x="${sx + 81}" y="616" fill="#d8c5a0" font-family="serif" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="middle">${slotLabels[i]}</text>`;
+      <rect x="${sx}" y="476" width="162" height="260" rx="10" fill="rgba(22,18,14,0.82)" stroke="${color}" stroke-width="3" stroke-dasharray="${i >= 3 ? '8 5' : 'none'}"/>
+      <text x="${sx + 81}" y="616" fill="#e6d6b5" font-family="serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">${slotLabels[i]}</text>`;
   }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
   <defs>
-    <radialGradient id="matBg-${name}" cx="22%" cy="22%" r="90%">
+    <linearGradient id="matBg-${name}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${dark}"/>
-      <stop offset="100%" stop-color="#140f0b"/>
-    </radialGradient>
+      <stop offset="50%" stop-color="#2b241d"/>
+      <stop offset="100%" stop-color="#14100d"/>
+    </linearGradient>
   </defs>
   <rect width="1200" height="800" fill="url(#matBg-${name})"/>
-  <rect x="20" y="20" width="1160" height="760" rx="22" fill="none" stroke="${color}" stroke-width="10"/>
-  <rect x="38" y="38" width="1124" height="724" rx="14" fill="none" stroke="#c9a255" stroke-width="3"/>
+  <rect x="0" y="182" width="1200" height="78" fill="rgba(130,30,22,0.55)"/>
+  <rect x="20" y="20" width="1160" height="760" rx="18" fill="none" stroke="${color}" stroke-width="10"/>
+  <rect x="38" y="38" width="1124" height="724" rx="12" fill="none" stroke="#c9a255" stroke-width="3"/>
 
   <!-- Clan Emblem -->
-  <circle cx="132" cy="118" r="66" fill="#17110d" stroke="${color}" stroke-width="6"/>
-  <g transform="translate(132,118) scale(1.1)" fill="${color}" stroke="#f0ce7c" stroke-width="2">
+  <circle cx="132" cy="112" r="64" fill="#18120e" stroke="#e2b659" stroke-width="5"/>
+  <g transform="translate(132,112) scale(1.08)" fill="${color}" stroke="#f0ce7c" stroke-width="2">
     <path d="${crestPath}"/>
   </g>
-  <text x="228" y="114" fill="#f2e4c6" font-family="serif" font-size="52" font-weight="800" letter-spacing="8">${name} CLAN</text>
-  <text x="230" y="152" fill="${color}" font-family="serif" font-size="22" letter-spacing="4">${rune}  BLOOD &amp; GLORY · WARRIOR SHEET</text>
+  <text x="228" y="110" fill="#f7ebd2" font-family="serif" font-size="52" font-weight="800" letter-spacing="8">${name} CLAN</text>
+  <text x="230" y="148" fill="${color}" font-family="serif" font-size="22" font-weight="700" letter-spacing="4">${rune}  BLOOD RAGE · CLAN SHEET</text>
 
   <!-- Stat Tracks -->
-  ${drawTrack('RAGE', 194, 0, 13, '#e05d44')}
-  ${drawTrack('AXES', 278, 3, 8, '#e2b659')}
-  ${drawTrack('HORNS', 362, 4, 7, '#67b0d6')}
+  ${drawTrack('RAGE', 194, 0, 13, '#f07154')}
+  ${drawTrack('AXES', 278, 3, 8, '#f0ce7c')}
+  ${drawTrack('HORNS', 362, 4, 7, '#75c0e8')}
 
   <!-- Upgrade Slots -->
-  <text x="64" y="458" fill="#d4b980" font-family="serif" font-size="20" letter-spacing="4">EQUIPPED UPGRADES &amp; BOUND MONSTERS</text>
+  <text x="64" y="458" fill="#ebd9b0" font-family="serif" font-size="20" font-weight="700" letter-spacing="4">UPGRADES &amp; BOUND MONSTERS</text>
   ${slots}
 </svg>`;
 }
@@ -676,18 +687,24 @@ function generateBoardAssets() {
   writeSvgIfNeeded(mapPath, buildMidgardMapSvg());
   boardManifest.midgard = '/assets/board/midgard-map.svg';
 
+  const tileFiles = ['midgard-q00.webp', 'midgard-q10.webp', 'midgard-q01.webp', 'midgard-q11.webp'];
+  if (tileFiles.every((f) => fs.existsSync(path.join(BOARD_DIR, f)))) {
+    boardManifest.midgardTiles = tileFiles.map((f) => `/assets/board/${f}`);
+    console.log('  [BOARD] Registered 4 physical Midgard WebP tiles in manifest');
+  }
+
   const valPath = path.join(BOARD_DIR, 'valhalla-board.svg');
-  writeSvgIfNeeded(valPath, buildValhallaBoardSvg());
+  fs.writeFileSync(valPath, buildValhallaBoardSvg(), 'utf8');
   boardManifest.valhalla = '/assets/board/valhalla-board.svg';
 
   const agePath = path.join(BOARD_DIR, 'age-ragnarok-track.svg');
-  writeSvgIfNeeded(agePath, buildAgeRagnarokSvg());
+  fs.writeFileSync(agePath, buildAgeRagnarokSvg(), 'utf8');
   boardManifest.ageTrack = '/assets/board/age-ragnarok-track.svg';
 
   boardManifest.clanMats = {};
   for (const clan of CLAN_MATS) {
     const outPath = path.join(BOARD_DIR, clan.filename);
-    writeSvgIfNeeded(outPath, buildClanMatSvg(clan));
+    fs.writeFileSync(outPath, buildClanMatSvg(clan), 'utf8');
     boardManifest.clanMats[clan.key] = `/assets/board/${clan.filename}`;
   }
 

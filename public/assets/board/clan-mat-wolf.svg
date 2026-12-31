@@ -1,103 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
   <defs>
-    <radialGradient id="matBg-WOLF" cx="22%" cy="22%" r="90%">
+    <linearGradient id="matBg-WOLF" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#3d1915"/>
-      <stop offset="100%" stop-color="#140f0b"/>
-    </radialGradient>
+      <stop offset="50%" stop-color="#2b241d"/>
+      <stop offset="100%" stop-color="#14100d"/>
+    </linearGradient>
   </defs>
   <rect width="1200" height="800" fill="url(#matBg-WOLF)"/>
-  <rect x="20" y="20" width="1160" height="760" rx="22" fill="none" stroke="#d14332" stroke-width="10"/>
-  <rect x="38" y="38" width="1124" height="724" rx="14" fill="none" stroke="#c9a255" stroke-width="3"/>
+  <rect x="0" y="182" width="1200" height="78" fill="rgba(130,30,22,0.55)"/>
+  <rect x="20" y="20" width="1160" height="760" rx="18" fill="none" stroke="#d14332" stroke-width="10"/>
+  <rect x="38" y="38" width="1124" height="724" rx="12" fill="none" stroke="#c9a255" stroke-width="3"/>
 
   <!-- Clan Emblem -->
-  <circle cx="132" cy="118" r="66" fill="#17110d" stroke="#d14332" stroke-width="6"/>
-  <g transform="translate(132,118) scale(1.1)" fill="#d14332" stroke="#f0ce7c" stroke-width="2">
+  <circle cx="132" cy="112" r="64" fill="#18120e" stroke="#e2b659" stroke-width="5"/>
+  <g transform="translate(132,112) scale(1.08)" fill="#d14332" stroke="#f0ce7c" stroke-width="2">
     <path d="M -24 22 L -30 -8 L -18 -30 L -6 -10 L 6 -10 L 18 -30 L 30 -8 L 24 22 L 0 34 Z"/>
   </g>
-  <text x="228" y="114" fill="#f2e4c6" font-family="serif" font-size="52" font-weight="800" letter-spacing="8">WOLF CLAN</text>
-  <text x="230" y="152" fill="#d14332" font-family="serif" font-size="22" letter-spacing="4">ᚹ  BLOOD &amp; GLORY · WARRIOR SHEET</text>
+  <text x="228" y="110" fill="#f7ebd2" font-family="serif" font-size="52" font-weight="800" letter-spacing="8">WOLF CLAN</text>
+  <text x="230" y="148" fill="#d14332" font-family="serif" font-size="22" font-weight="700" letter-spacing="4">ᚹ  BLOOD RAGE · CLAN SHEET</text>
 
   <!-- Stat Tracks -->
   
-      <text x="235" y="233" fill="#e05d44" font-family="serif" font-size="26" font-weight="800" letter-spacing="3" text-anchor="end">RAGE</text>
+      <rect x="48" y="198" width="194" height="50" rx="6" fill="rgba(16,12,9,0.78)" stroke="#f07154" stroke-width="2"/>
+      <text x="145" y="232" fill="#f07154" font-family="serif" font-size="24" font-weight="800" letter-spacing="3" text-anchor="middle">RAGE</text>
       
-        <rect x="260" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="290" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">0</text>
-        <rect x="334" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="364" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">1</text>
-        <rect x="408" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="438" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">2</text>
-        <rect x="482" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="512" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">3</text>
-        <rect x="556" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="586" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">4</text>
-        <rect x="630" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="660" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">5</text>
-        <rect x="704" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="734" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">6</text>
-        <rect x="778" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="808" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">7</text>
-        <rect x="852" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="882" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">8</text>
-        <rect x="926" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="956" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">9</text>
-        <rect x="1000" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="1030" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">10</text>
-        <rect x="1074" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="1104" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">11</text>
-        <rect x="1148" y="194" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e05d44" stroke-width="3"/>
-        <text x="1178" y="233" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">12</text>
+        <circle cx="288" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="288" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">0</text>
+        <circle cx="358" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="358" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">1</text>
+        <circle cx="428" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="428" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">2</text>
+        <circle cx="498" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="498" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">3</text>
+        <circle cx="568" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="568" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">4</text>
+        <circle cx="638" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="638" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">5</text>
+        <circle cx="708" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="708" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">6</text>
+        <circle cx="778" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="778" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">7</text>
+        <circle cx="848" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="848" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">8</text>
+        <circle cx="918" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="918" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">9</text>
+        <circle cx="988" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="988" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">10</text>
+        <circle cx="1058" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="1058" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">11</text>
+        <circle cx="1128" cy="223" r="26" fill="rgba(18,14,11,0.82)" stroke="#f07154" stroke-width="3"/>
+        <text x="1128" y="232" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">12</text>
   
-      <text x="235" y="317" fill="#e2b659" font-family="serif" font-size="26" font-weight="800" letter-spacing="3" text-anchor="end">AXES</text>
+      <rect x="48" y="282" width="194" height="50" rx="6" fill="rgba(16,12,9,0.78)" stroke="#f0ce7c" stroke-width="2"/>
+      <text x="145" y="316" fill="#f0ce7c" font-family="serif" font-size="24" font-weight="800" letter-spacing="3" text-anchor="middle">AXES</text>
       
-        <rect x="260" y="278" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e2b659" stroke-width="3"/>
-        <text x="290" y="317" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">3</text>
-        <rect x="334" y="278" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e2b659" stroke-width="3"/>
-        <text x="364" y="317" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">4</text>
-        <rect x="408" y="278" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e2b659" stroke-width="3"/>
-        <text x="438" y="317" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">5</text>
-        <rect x="482" y="278" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e2b659" stroke-width="3"/>
-        <text x="512" y="317" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">6</text>
-        <rect x="556" y="278" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#e2b659" stroke-width="3"/>
-        <text x="586" y="317" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">7</text>
-        <rect x="630" y="278" width="60" height="58" rx="8" fill="rgba(226,182,89,0.22)" stroke="#f0ce7c" stroke-width="3"/>
-        <text x="660" y="317" fill="#f0ce7c" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">8</text>
-        <rect x="704" y="278" width="60" height="58" rx="8" fill="rgba(226,182,89,0.22)" stroke="#f0ce7c" stroke-width="3"/>
-        <text x="734" y="317" fill="#f0ce7c" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">9</text>
-        <rect x="778" y="278" width="60" height="58" rx="8" fill="rgba(226,182,89,0.22)" stroke="#f0ce7c" stroke-width="3"/>
-        <text x="808" y="317" fill="#f0ce7c" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">10</text>
+        <circle cx="288" cy="307" r="26" fill="rgba(18,14,11,0.82)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="288" y="316" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">3</text>
+        <circle cx="358" cy="307" r="26" fill="rgba(18,14,11,0.82)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="358" y="316" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">4</text>
+        <circle cx="428" cy="307" r="26" fill="rgba(18,14,11,0.82)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="428" y="316" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">5</text>
+        <circle cx="498" cy="307" r="26" fill="rgba(18,14,11,0.82)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="498" y="316" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">6</text>
+        <circle cx="568" cy="307" r="26" fill="rgba(18,14,11,0.82)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="568" y="316" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">7</text>
+        <circle cx="638" cy="307" r="26" fill="rgba(226,182,89,0.28)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="638" y="316" fill="#f5dca0" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">8</text>
+        <circle cx="708" cy="307" r="26" fill="rgba(226,182,89,0.28)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="708" y="316" fill="#f5dca0" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">9</text>
+        <circle cx="778" cy="307" r="26" fill="rgba(226,182,89,0.28)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="778" y="316" fill="#f5dca0" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">10</text>
   
-      <text x="235" y="401" fill="#67b0d6" font-family="serif" font-size="26" font-weight="800" letter-spacing="3" text-anchor="end">HORNS</text>
+      <rect x="48" y="366" width="194" height="50" rx="6" fill="rgba(16,12,9,0.78)" stroke="#75c0e8" stroke-width="2"/>
+      <text x="145" y="400" fill="#75c0e8" font-family="serif" font-size="24" font-weight="800" letter-spacing="3" text-anchor="middle">HORNS</text>
       
-        <rect x="260" y="362" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#67b0d6" stroke-width="3"/>
-        <text x="290" y="401" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">4</text>
-        <rect x="334" y="362" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#67b0d6" stroke-width="3"/>
-        <text x="364" y="401" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">5</text>
-        <rect x="408" y="362" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#67b0d6" stroke-width="3"/>
-        <text x="438" y="401" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">6</text>
-        <rect x="482" y="362" width="60" height="58" rx="8" fill="rgba(12,9,7,0.72)" stroke="#67b0d6" stroke-width="3"/>
-        <text x="512" y="401" fill="#e8dcc4" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">7</text>
-        <rect x="556" y="362" width="60" height="58" rx="8" fill="rgba(226,182,89,0.22)" stroke="#f0ce7c" stroke-width="3"/>
-        <text x="586" y="401" fill="#f0ce7c" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">8</text>
-        <rect x="630" y="362" width="60" height="58" rx="8" fill="rgba(226,182,89,0.22)" stroke="#f0ce7c" stroke-width="3"/>
-        <text x="660" y="401" fill="#f0ce7c" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">9</text>
-        <rect x="704" y="362" width="60" height="58" rx="8" fill="rgba(226,182,89,0.22)" stroke="#f0ce7c" stroke-width="3"/>
-        <text x="734" y="401" fill="#f0ce7c" font-family="serif" font-size="28" font-weight="700" text-anchor="middle">10</text>
+        <circle cx="288" cy="391" r="26" fill="rgba(18,14,11,0.82)" stroke="#75c0e8" stroke-width="3"/>
+        <text x="288" y="400" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">4</text>
+        <circle cx="358" cy="391" r="26" fill="rgba(18,14,11,0.82)" stroke="#75c0e8" stroke-width="3"/>
+        <text x="358" y="400" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">5</text>
+        <circle cx="428" cy="391" r="26" fill="rgba(18,14,11,0.82)" stroke="#75c0e8" stroke-width="3"/>
+        <text x="428" y="400" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">6</text>
+        <circle cx="498" cy="391" r="26" fill="rgba(18,14,11,0.82)" stroke="#75c0e8" stroke-width="3"/>
+        <text x="498" y="400" fill="#f0e5cf" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">7</text>
+        <circle cx="568" cy="391" r="26" fill="rgba(226,182,89,0.28)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="568" y="400" fill="#f5dca0" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">8</text>
+        <circle cx="638" cy="391" r="26" fill="rgba(226,182,89,0.28)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="638" y="400" fill="#f5dca0" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">9</text>
+        <circle cx="708" cy="391" r="26" fill="rgba(226,182,89,0.28)" stroke="#f0ce7c" stroke-width="3"/>
+        <text x="708" y="400" fill="#f5dca0" font-family="serif" font-size="24" font-weight="700" text-anchor="middle">10</text>
 
   <!-- Upgrade Slots -->
-  <text x="64" y="458" fill="#d4b980" font-family="serif" font-size="20" letter-spacing="4">EQUIPPED UPGRADES &amp; BOUND MONSTERS</text>
+  <text x="64" y="458" fill="#ebd9b0" font-family="serif" font-size="20" font-weight="700" letter-spacing="4">UPGRADES &amp; BOUND MONSTERS</text>
   
-      <rect x="64" y="476" width="162" height="260" rx="12" fill="rgba(16,12,9,0.76)" stroke="#d14332" stroke-width="3" stroke-dasharray="none"/>
-      <text x="145" y="616" fill="#d8c5a0" font-family="serif" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="middle">WARRIOR UPGRADE</text>
-      <rect x="246" y="476" width="162" height="260" rx="12" fill="rgba(16,12,9,0.76)" stroke="#d14332" stroke-width="3" stroke-dasharray="none"/>
-      <text x="327" y="616" fill="#d8c5a0" font-family="serif" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="middle">LEADER UPGRADE</text>
-      <rect x="428" y="476" width="162" height="260" rx="12" fill="rgba(16,12,9,0.76)" stroke="#d14332" stroke-width="3" stroke-dasharray="none"/>
-      <text x="509" y="616" fill="#d8c5a0" font-family="serif" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="middle">SHIP UPGRADE</text>
-      <rect x="610" y="476" width="162" height="260" rx="12" fill="rgba(16,12,9,0.76)" stroke="#d14332" stroke-width="3" stroke-dasharray="8 5"/>
-      <text x="691" y="616" fill="#d8c5a0" font-family="serif" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="middle">CLAN I</text>
-      <rect x="792" y="476" width="162" height="260" rx="12" fill="rgba(16,12,9,0.76)" stroke="#d14332" stroke-width="3" stroke-dasharray="8 5"/>
-      <text x="873" y="616" fill="#d8c5a0" font-family="serif" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="middle">CLAN II</text>
-      <rect x="974" y="476" width="162" height="260" rx="12" fill="rgba(16,12,9,0.76)" stroke="#d14332" stroke-width="3" stroke-dasharray="8 5"/>
-      <text x="1055" y="616" fill="#d8c5a0" font-family="serif" font-size="16" font-weight="700" letter-spacing="1.5" text-anchor="middle">MONSTERS</text>
+      <rect x="64" y="476" width="162" height="260" rx="10" fill="rgba(22,18,14,0.82)" stroke="#d14332" stroke-width="3" stroke-dasharray="none"/>
+      <text x="145" y="616" fill="#e6d6b5" font-family="serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">WARRIOR</text>
+      <rect x="246" y="476" width="162" height="260" rx="10" fill="rgba(22,18,14,0.82)" stroke="#d14332" stroke-width="3" stroke-dasharray="none"/>
+      <text x="327" y="616" fill="#e6d6b5" font-family="serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">LEADER</text>
+      <rect x="428" y="476" width="162" height="260" rx="10" fill="rgba(22,18,14,0.82)" stroke="#d14332" stroke-width="3" stroke-dasharray="none"/>
+      <text x="509" y="616" fill="#e6d6b5" font-family="serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">SHIP</text>
+      <rect x="610" y="476" width="162" height="260" rx="10" fill="rgba(22,18,14,0.82)" stroke="#d14332" stroke-width="3" stroke-dasharray="8 5"/>
+      <text x="691" y="616" fill="#e6d6b5" font-family="serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">CLAN I</text>
+      <rect x="792" y="476" width="162" height="260" rx="10" fill="rgba(22,18,14,0.82)" stroke="#d14332" stroke-width="3" stroke-dasharray="8 5"/>
+      <text x="873" y="616" fill="#e6d6b5" font-family="serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">CLAN II</text>
+      <rect x="974" y="476" width="162" height="260" rx="10" fill="rgba(22,18,14,0.82)" stroke="#d14332" stroke-width="3" stroke-dasharray="8 5"/>
+      <text x="1055" y="616" fill="#e6d6b5" font-family="serif" font-size="18" font-weight="700" letter-spacing="2" text-anchor="middle">MONSTERS</text>
 </svg>

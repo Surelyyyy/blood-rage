@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { Canvas, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { loadAssetManifest } from '../../assets/assetManifest';
-import { getLocationCoords, isFjordId } from '../../engine/boardData';
+import { PROVINCE_DEFS, getLocationCoords, isFjordId, isProvinceId } from '../../engine/boardData';
 import type { FigureInstance, GameState } from '../../engine/types';
 import { useGameStore } from '../../store/gameStore';
 import { CameraRig } from './CameraRig';
@@ -39,8 +39,15 @@ function computeFigureTargetPos(
     return [7.4 + lx * cos + lz * sin, 0.16, -6.4 - lx * sin + lz * cos];
   }
 
+  if (isProvinceId(fig.location)) {
+    const slots = PROVINCE_DEFS[fig.location].villageSlots;
+    if (siblingIndex < slots.length) {
+      return [slots[siblingIndex][0], 0.27, slots[siblingIndex][1]];
+    }
+  }
+
   const base = getLocationCoords(fig.location);
-  const spread = isFjordId(fig.location) ? 0.34 : fig.location === 'yggdrasil' ? 0.78 : 0.42;
+  const spread = isFjordId(fig.location) ? 0.34 : fig.location === 'yggdrasil' ? 0.88 : 0.42;
   if (siblingCount <= 1) return [base.x, 0.27, base.z];
   const angle = (siblingIndex / siblingCount) * Math.PI * 2;
   return [base.x + Math.cos(angle) * spread, 0.27, base.z + Math.sin(angle) * spread];

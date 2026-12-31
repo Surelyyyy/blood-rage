@@ -123,3 +123,49 @@ export function createWoodTableTexture(): THREE.CanvasTexture {
   textureCache.set(key, tex);
   return tex;
 }
+
+function loadImage(url: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`Failed to load ${url}`));
+    img.src = url;
+  });
+}
+
+export function loadMidgardBoardTexture(
+  tiles?: string[],
+  fallbackSvg = '/assets/board/midgard-map.svg'
+): Promise<THREE.CanvasTexture> {
+  if (!tiles || tiles.length !== 4) {
+    return loadSvgCanvasTexture(fallbackSvg, 2048, 2048, 'MIDGARD', '#132535');
+  }
+  const key = `__midgard_tiles__:${tiles.join('|')}`;
+  const hit = textureCache.get(key);
+  if (hit) return Promise.resolve(hit);
+  const pending = pendingCache.get(key);
+  if (pending) return pending;
+
+  const p = Promise.all(tiles.map((u) => loadImage(u)))
+    .then(([q00, q10, q01, q11]) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 2048;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(q00, 0, 0, 1024, 1024);
+      ctx.drawImage(q10, 1024, 0, 1024, 1024);
+      ctx.drawImage(q01, 0, 1024, 1024, 1024);
+      ctx.drawImage(q11, 1024, 1024, 1024, 1024);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      tex.needsUpdate = true;
+      textureCache.set(key, tex);
+      return tex;
+    })
+    .catch(() => loadSvgCanvasTexture(fallbackSvg, 2048, 2048, 'MIDGARD', '#132535'));
+
+  pendingCache.set(key, p);
+  return p;
+}

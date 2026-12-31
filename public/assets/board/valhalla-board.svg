@@ -1,17 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="640" viewBox="0 0 1024 640">
   <defs>
-    <radialGradient id="valGlow" cx="50%" cy="42%" r="68%">
-      <stop offset="0%" stop-color="#694e22"/>
-      <stop offset="55%" stop-color="#352714"/>
-      <stop offset="100%" stop-color="#19120b"/>
+    <linearGradient id="bifrostSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0c878"/>
+      <stop offset="32%" stop-color="#a86a28"/>
+      <stop offset="72%" stop-color="#3c2614"/>
+      <stop offset="100%" stop-color="#140e09"/>
+    </linearGradient>
+    <radialGradient id="bifrostSun" cx="22%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#fff1bd" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#e09a3c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2e1d0e" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1024" height="640" fill="url(#valGlow)"/>
-  <rect x="20" y="20" width="984" height="600" rx="18" fill="none" stroke="#e2b659" stroke-width="10"/>
-  <rect x="40" y="40" width="944" height="560" rx="12" fill="none" stroke="#8a652d" stroke-width="3" stroke-dasharray="14 8"/>
-  <path d="M 110 490 L 110 245 Q 166 180 222 245 L 222 490 Z" fill="rgba(226,182,89,0.08)" stroke="#cfa05c" stroke-width="3"/><path d="M 250 490 L 250 245 Q 306 180 362 245 L 362 490 Z" fill="rgba(226,182,89,0.08)" stroke="#cfa05c" stroke-width="3"/><path d="M 390 490 L 390 245 Q 446 180 502 245 L 502 490 Z" fill="rgba(226,182,89,0.08)" stroke="#cfa05c" stroke-width="3"/><path d="M 530 490 L 530 245 Q 586 180 642 245 L 642 490 Z" fill="rgba(226,182,89,0.08)" stroke="#cfa05c" stroke-width="3"/><path d="M 670 490 L 670 245 Q 726 180 782 245 L 782 490 Z" fill="rgba(226,182,89,0.08)" stroke="#cfa05c" stroke-width="3"/><path d="M 810 490 L 810 245 Q 866 180 922 245 L 922 490 Z" fill="rgba(226,182,89,0.08)" stroke="#cfa05c" stroke-width="3"/>
-  <text x="512" y="118" fill="#f0ce7c" font-family="serif" font-size="64" font-weight="800" letter-spacing="14" text-anchor="middle">VALHALLA</text>
-  <text x="512" y="156" fill="#d4b980" font-family="serif" font-size="22" letter-spacing="5" text-anchor="middle">HALL OF THE SLAIN · RELEASED AT AGE END</text>
-  <text x="512" y="555" fill="#c9a255" font-family="serif" font-size="24" letter-spacing="6" text-anchor="middle">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ</text>
+  <rect width="1024" height="640" fill="url(#bifrostSky)"/>
+  <rect width="1024" height="640" fill="url(#bifrostSun)"/>
+  <path d="M 0 380 Q 320 260 1024 310 L 1024 640 L 0 640 Z" fill="rgba(22,15,9,0.72)"/>
+  <rect x="20" y="20" width="984" height="600" rx="14" fill="none" stroke="#e2b659" stroke-width="9"/>
+  <rect x="38" y="38" width="948" height="564" rx="10" fill="none" stroke="#5e401d" stroke-width="3"/>
+  <path d="M 110 500 L 110 245 Q 166 175 222 245 L 222 500 Z" fill="rgba(255,215,130,0.12)" stroke="#e6ba64" stroke-width="3"/><path d="M 250 500 L 250 245 Q 306 175 362 245 L 362 500 Z" fill="rgba(255,215,130,0.12)" stroke="#e6ba64" stroke-width="3"/><path d="M 390 500 L 390 245 Q 446 175 502 245 L 502 500 Z" fill="rgba(255,215,130,0.12)" stroke="#e6ba64" stroke-width="3"/><path d="M 530 500 L 530 245 Q 586 175 642 245 L 642 500 Z" fill="rgba(255,215,130,0.12)" stroke="#e6ba64" stroke-width="3"/><path d="M 670 500 L 670 245 Q 726 175 782 245 L 782 500 Z" fill="rgba(255,215,130,0.12)" stroke="#e6ba64" stroke-width="3"/><path d="M 810 500 L 810 245 Q 866 175 922 245 L 922 500 Z" fill="rgba(255,215,130,0.12)" stroke="#e6ba64" stroke-width="3"/>
+  <text x="512" y="114" fill="#fff0c7" font-family="serif" font-size="68" font-weight="800" letter-spacing="16" text-anchor="middle">VALHALLA</text>
+  <text x="512" y="152" fill="#f0d599" font-family="serif" font-size="22" letter-spacing="5" text-anchor="middle">HALL OF THE SLAIN · RELEASED AT AGE END</text>
+  <text x="512" y="562" fill="#e2b659" font-family="serif" font-size="24" letter-spacing="6" text-anchor="middle">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ</text>
 </svg>
